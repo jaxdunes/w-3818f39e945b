@@ -2,86 +2,503 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="theme-color" content="#07090d">
-<title>Wrapped</title>
+<meta name="theme-color" content="#0b0b0f">
+<title>The Group Chat Wrapped 2026</title>
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#07090d;color:#f1f3f5;overflow:hidden;
-  font:15px/1.3 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-header{position:fixed;top:0;left:0;right:0;z-index:3;background:#000;border-bottom:3px solid #ff922b;padding-top:env(safe-area-inset-top)}
-.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none;max-width:760px;margin:0 auto}
-.tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:0 0 auto;background:none;border:0;color:#cfd4dc;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:6px;font-size:14px;text-transform:uppercase;cursor:pointer}
-.tabs button.on{background:#ff922b;color:#000}
-.prog{height:3px;background:#1e2430;max-width:760px;margin:0 auto}
-.prog i{display:block;height:100%;width:0;background:#ffd43b;transition:width .2s}
-#deck{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
-  overscroll-behavior-x:contain;scrollbar-width:none}
-#deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;display:flex;justify-content:center;align-items:flex-start;padding-bottom:calc(60px + env(safe-area-inset-bottom))}
-.slide img{display:block;width:100%;max-width:520px;height:auto}
-.slide.fit img{width:auto;max-width:100%;max-height:100%;margin:auto}
-footer{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;align-items:center;gap:14px;
-  padding:6px 10px calc(6px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.85) 40%);pointer-events:none}
-footer *{pointer-events:auto}
-.nav{background:#11151c;border:1px solid #252c38;color:#ffd43b;font-weight:900;font-size:18px;width:40px;height:36px;border-radius:8px;cursor:pointer}
-.nav:disabled{opacity:.3}
-#count{font:700 13px ui-monospace,Menlo,monospace;color:#cfd4dc;min-width:64px;text-align:center}
-#full{color:#98a2b3;font-size:12px;text-decoration:none;border:1px solid #252c38;border-radius:6px;padding:4px 8px}
-.hint{position:fixed;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);border:1px solid #ff922b;
-  border-radius:12px;padding:12px 16px;font-weight:800;color:#ffd43b;pointer-events:none;transition:opacity .6s}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#0b0b0f;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,Helvetica,Arial,sans-serif;transition:background .5s}
+#stage{position:fixed;top:0;left:0;transform-origin:0 0;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:64px 26px 40px;
+  visibility:hidden;opacity:0;transition:opacity .35s,visibility 0s .35s;overflow:hidden}
+.slide.on{visibility:visible;opacity:1;transition:opacity .35s}
+.slide>*{position:relative;z-index:2}
+.slide>.blob,.slide>.ring,.slide>.sq,.slide>.wave,.slide>.fall,.slide>.conf{z-index:0}
+.slide>.fall{opacity:.55}
+#bars{position:fixed;z-index:10;display:flex;gap:3px;transform-origin:0 0}
+#bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden;mix-blend-mode:normal}
+#bars i b{display:block;height:100%;width:0;background:#fff}
+#bars i.done b{width:100%}
+#bars i.cur b{width:100%;transition:width .5s}
+#bars.dark i{background:rgba(0,0,0,.22)} #bars.dark i b{background:#000}
+#hdr{position:fixed;z-index:10;display:flex;justify-content:space-between;align-items:center;transform-origin:0 0;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#hdr button{background:none;border:0;color:inherit;font:inherit;font-size:16px;cursor:pointer;padding:4px 6px}
+/* type */
+.k{font-size:13px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+.h{font-size:38px;line-height:1.02;font-weight:900;letter-spacing:-.025em}
+.h.s{font-size:30px} .h.xs{font-size:24px}
+.mega{font-size:84px;line-height:.92;font-weight:900;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.mega.m{font-size:64px}
+.p{font-size:17px;line-height:1.3;font-weight:600;opacity:.92}
+.p.s{font-size:14.5px}
+.gap{height:14px}.gap2{height:26px}
+.hl{display:inline-block;background:currentColor;padding:0 .18em;border-radius:.12em;line-height:1.1}
+.hl>span{color:var(--bg)}
+.under{background:linear-gradient(transparent 62%,var(--acc) 62%);padding:0 .06em}
+/* anim */
+.a{opacity:0;transform:translateY(26px)}
+.on .a{animation:rise .75s cubic-bezier(.2,.9,.25,1) forwards;animation-delay:calc(var(--i,0)*130ms + 120ms)}
+.on .a.pop{animation-name:pop;animation-duration:.8s}
+.on .a.left{animation-name:fromleft}
+.on .a.zoom{animation-name:zoom;animation-duration:1s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}60%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes fromleft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(2.2);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+/* shapes */
+.blob{position:absolute;z-index:1;border-radius:50%;animation:float 7s ease-in-out infinite alternate}
+.ring{position:absolute;z-index:1;border-radius:50%;border:18px solid;opacity:.9;animation:spin 18s linear infinite}
+.sq{position:absolute;z-index:1;animation:spin 14s linear infinite}
+@keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(18px,-26px) scale(1.12)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.wave{position:absolute;z-index:1;left:-20px;right:-20px;height:120px}
+.wave path{fill:none;stroke-width:14;stroke-linecap:round;stroke-dasharray:1400;stroke-dashoffset:1400}
+.on .wave path{animation:draw 2.2s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* bars */
+.row{display:grid;grid-template-columns:104px 1fr 58px;align-items:center;gap:8px;margin:7px 0;font-weight:800;font-size:16px}
+.row .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:22px;border-radius:6px;background:rgba(0,0,0,.14);overflow:hidden}
+.ink-l .bar{background:rgba(255,255,255,.16)}
+.bar i{display:block;height:100%;width:0;border-radius:6px;background:currentColor;transition:width 1.2s cubic-bezier(.2,.9,.25,1)}
+.on .bar i{width:var(--w)}
+.row.first .nm:after{content:" 👑";font-size:12px}
+.cols{display:flex;align-items:flex-end;gap:5px;height:170px}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:10.5px;font-weight:800}
+.cols div i{display:block;width:100%;height:0;border-radius:5px 5px 2px 2px;background:currentColor;opacity:.55;transition:height 1.1s cubic-bezier(.2,.9,.25,1)}
+.cols div.pk i{opacity:1}
+.on .cols div i{height:var(--h)}
+.cols div span{margin-top:5px;opacity:.8}
+.clock{display:flex;align-items:flex-end;gap:2px;height:120px}
+.clock i{flex:1;background:currentColor;opacity:.45;border-radius:3px 3px 1px 1px;height:0;transition:height 1s cubic-bezier(.2,.9,.25,1)}
+.clock i.pk{opacity:1}
+.on .clock i{height:var(--h)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;font-weight:800;opacity:.75;margin-top:5px}
+/* quotes */
+.quote{border-radius:18px;padding:20px 20px 16px;background:rgba(0,0,0,.18);position:relative}
+.ink-l .quote{background:rgba(255,255,255,.13)}
+.quote:before{content:"“";position:absolute;top:-30px;left:10px;font-size:90px;font-weight:900;line-height:1;opacity:.9}
+.quote .t{font-size:22px;line-height:1.22;font-weight:800;letter-spacing:-.01em;word-break:break-word}
+.quote .t.m{font-size:19px}.quote .t.l{font-size:16.5px}
+.quote .by{margin-top:12px;font-size:14px;font-weight:800;display:flex;justify-content:space-between;opacity:.9}
+/* chips */
+.cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border-radius:999px;padding:5px 13px;font-weight:900;background:rgba(0,0,0,.85);color:var(--bg);white-space:nowrap}
+.ink-l .chip{background:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border-radius:16px;padding:12px 13px;background:rgba(0,0,0,.16);min-width:0}
+.ink-l .tile{background:rgba(255,255,255,.13)}
+.tile .l{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:.8}
+.tile .v{font-size:25px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile .v.s{font-size:19px}
+.tile .x{font-size:12.5px;font-weight:700;opacity:.85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.award{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:2px solid rgba(0,0,0,.12)}
+.ink-l .award{border-color:rgba(255,255,255,.14)}
+.award:last-child{border:0}
+.award .e{font-size:24px;width:32px;text-align:center}
+.award .w{flex:1;min-width:0}
+.award .w b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.award .w span{display:block;font-size:19px;font-weight:900;line-height:1.15}
+.award .w small{font-size:12.5px;font-weight:700;opacity:.8}
+.rank{display:inline-block;font-weight:900;font-size:14px;border-radius:999px;padding:3px 10px;background:rgba(0,0,0,.85);color:var(--bg)}
+.ink-l .rank{background:#fff}
+.btn{display:inline-block;border-radius:999px;padding:13px 22px;font-weight:900;font-size:16px;text-decoration:none;background:#000;color:#fff;border:0;cursor:pointer}
+.ink-l .btn{background:#fff;color:#000}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.fall{position:absolute;z-index:1;top:-60px;font-size:30px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(900px) rotate(360deg)}}
+.conf{position:absolute;z-index:1;top:-20px;width:9px;height:16px;border-radius:2px;animation:fall linear infinite}
+.tap{position:absolute;left:0;right:0;bottom:34px;text-align:center;font-weight:800;font-size:14px;opacity:.85;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(8px)}}
+.big-emoji{font-size:92px;line-height:1}
+.vs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.vs .who{font-size:30px;font-weight:900;letter-spacing:-.02em}
+.vs .arrow{font-size:38px;font-weight:900}
+@media (prefers-reduced-motion:reduce){.on .a{animation-duration:.01s!important;animation-delay:0s!important}.blob,.ring,.sq,.fall,.conf{animation:none}}
 </style>
 </head>
 <body>
-<header><div class="tabs" id="tabs"></div><div class="prog"><i id="bar"></i></div></header>
-<main id="deck"></main>
-<footer><button class="nav" id="prev" aria-label="Previous">‹</button><span id="count"></span>
-<button class="nav" id="next" aria-label="Next">›</button><a id="full" href="full.html">Full page ↗</a></footer>
-<div class="hint" id="hint">← swipe →</div>
+<div id="bars"></div>
+<div id="hdr"><span id="hdrT"></span><span><button id="mute" aria-label="Restart" title="Restart">↺</button></span></div>
+<div id="stage"></div>
+<script id="data" type="application/json">{"title": "The Group Chat", "year": "2026", "partial": true, "through": "December 8", "totals": {"msgs": 52808, "words": 420587, "photos": 985, "videos": 48, "gifs": 142, "links": 559, "voice": 2, "reactions": 27268, "people": 6}, "ex": {"busiest_day": {"date": "September 26", "dow": "Saturday", "n": 1056, "team": "Iowa", "words": ["game", "iowa", "football", "miss", "beau"], "who": "Quentin"}, "months": [["Jan", 5825], ["Feb", 3429], ["Mar", 2574], ["Apr", 2886], ["May", 2153], ["Jun", 5468], ["Jul", 5657], ["Aug", 2744], ["Sep", 7689], ["Oct", 4112], ["Nov", 8138], ["Dec", 2133]], "hours": [85, 76, 100, 126, 300, 886, 1085, 1678, 2447, 3332, 3403, 3462, 3340, 4099, 3258, 3427, 3606, 4636, 5862, 4304, 2672, 399, 123, 102], "peak_hour": 18, "busiest_wday": "Sunday", "quiet_wday": "Tuesday", "busiest_hour": {"label": "July 5, 7pm", "n": 301}, "rant": {"n": 15, "who": "Tyler", "date": "November 18"}, "silence": {"hours": 53.5, "from": "March 29", "broken_by": "Quentin", "text": "What the fuck"}, "first": {"who": "Tyler", "text": "Happy New Year, everyone!", "when": "January 1 at 8:19 am"}, "days_active": 338, "days_span": 342, "per_day": 154, "last_date": "December 8", "football": {"share": 13, "msgs": 6968, "brain": [{"name": "Tristan", "v": 16.4, "n": 675}, {"name": "Quentin", "v": 16.0, "n": 1022}, {"name": "Tyler", "v": 13.8, "n": 1893}, {"name": "Harry", "v": 13.1, "n": 1508}, {"name": "Beau", "v": 11.6, "n": 1092}, {"name": "Jackson", "v": 10.1, "n": 778}], "bettor": [{"name": "Tristan", "v": 1.4, "n": 57}, {"name": "Quentin", "v": 0.9, "n": 60}, {"name": "Beau", "v": 0.8, "n": 71}], "fantasy": [{"name": "Tristan", "v": 0.6, "n": 26}, {"name": "Quentin", "v": 0.6, "n": 39}, {"name": "Harry", "v": 0.6, "n": 73}], "bet_total": 334, "fantasy_total": 244, "league": [["College", 3788], ["NFL", 1444], ["NBA", 243], ["MLB", 77], ["Soccer", 25], ["NHL", 11]], "split": [{"name": "Beau", "college": 83, "nfl": 17, "n": 756}, {"name": "Harry", "college": 75, "nfl": 25, "n": 1158}, {"name": "Tyler", "college": 74, "nfl": 26, "n": 1435}, {"name": "Quentin", "college": 73, "nfl": 27, "n": 653}, {"name": "Jackson", "college": 63, "nfl": 37, "n": 715}, {"name": "Tristan", "college": 58, "nfl": 42, "n": 515}], "people": [{"name": "Drake Maye", "v": 155, "top": "Tyler"}, {"name": "Arch Manning", "v": 74, "top": "Harry"}, {"name": "Lane Kiffin", "v": 69, "top": "Harry"}, {"name": "Mike Vrabel", "v": 65, "top": "Tyler"}, {"name": "Lamar Jackson", "v": 61, "top": "Tyler"}, {"name": "John Harbaugh", "v": 55, "top": "Tyler"}, {"name": "Nick Saban", "v": 50, "top": "Tyler"}, {"name": "Justin Herbert", "v": 47, "top": "Quentin"}], "terms": [["QB", 523], ["Playoffs", 317], ["Touchdown", 175], ["Super Bowl", 144], ["Fantasy", 117], ["Parlay", 60], ["Transfer portal", 50], ["Heisman", 38]], "avg": {"wk": 144, "Sat": 364, "Sun": 304, "off": 125}, "top_sat": {"date": "September 26", "n": 1056, "team": "Iowa"}}}, "volume": [{"name": "Tyler", "v": 13725, "x": "26.0% of chat"}, {"name": "Harry", "v": 11479, "x": "21.7% of chat"}, {"name": "Beau", "v": 9382, "x": "17.8% of chat"}, {"name": "Jackson", "v": 7731, "x": "14.6% of chat"}, {"name": "Quentin", "v": 6384, "x": "12.1% of chat"}, {"name": "Tristan", "v": 4107, "x": "7.8% of chat"}], "react": {"love": {"total": 3346, "icon": "❤️", "label": "Loved"}, "like": {"total": 716, "icon": "👍", "label": "Liked"}, "dislike": {"total": 329, "icon": "👎", "label": "Disliked"}, "laugh": {"total": 11471, "icon": "😂", "label": "Laughed at"}, "emph": {"total": 10687, "icon": "‼️", "label": "Emphasized"}, "question": {"total": 106, "icon": "❓", "label": "Questioned"}, "custom": {"total": 597, "icon": "😀", "label": "Custom emoji"}, "sticker": {"total": 16, "icon": "🏷️", "label": "Sticker"}}, "laugh": {"rows": [{"name": "Jackson", "v": 36.88, "x": "2,851 total"}, {"name": "Quentin", "v": 23.46, "x": "1,498 total"}, {"name": "Tyler", "v": 22.32, "x": "3,063 total"}], "quote": {"name": "Jackson", "text": "Before you answer remember you share a phone with your wife", "n": 5}, "total_leader": "Tyler", "total_n": 3063}, "emph": {"rows": [{"name": "Quentin", "v": 30.01, "x": "1,916 total"}, {"name": "Jackson", "v": 24.43, "x": "1,889 total"}, {"name": "Harry", "v": 21.08, "x": "2,420 total"}], "quote": {"name": "Beau", "text": "Sounds like Max doesn’t like losing", "n": 5}}, "love": {"rows": [{"name": "Jackson", "v": 10.13, "x": "783 total"}, {"name": "Quentin", "v": 7.28, "x": "465 total"}, {"name": "Tristan", "v": 6.84, "x": "281 total"}], "quote": {"name": "Tyler", "text": "Everyone … meet Connor William Coady, weighing in at 8 pounds, 1 ounce, born at 11:38 AM in Boston 🤠", "n": 8}}, "dislike": {"quote": {"name": "Harry", "text": "I somehow find myself rooting for Miami", "n": 3}, "giver": "Harry"}, "most": {"name": "Tyler", "text": "Everyone … meet Connor William Coady, weighing in at 8 pounds, 1 ounce, born at 11:38 AM in Boston 🤠", "n": 8}, "fan": {"g": "Beau", "r": "Tyler", "n": 2599, "share": 28.67}, "fan_lift": [{"g": "Tristan", "r": "Jackson", "lift": 1.6, "n": 216}], "top_giver": {"name": "Beau", "n": 9064}, "emoji": [["😂", 105, "Tyler"], ["😉", 36, "Beau"], ["🇺🇸", 35, "Beau"], ["🏴󠁧󠁢󠁥󠁮󠁧󠁿", 33, "Tristan"], ["🏌️‍♂️", 29, "Beau"]], "words": [["game", 1333], ["love", 986], ["play", 900], ["team", 879], ["win", 633], ["bad", 630], ["big", 592], ["mean", 535], ["football", 484], ["miss", 482], ["teams", 453], ["qb", 433], ["ball", 398], ["coach", 384], ["jets", 382], ["point", 379], ["ole", 375], ["feel", 370]], "phrases": [["ole miss", 360], ["super bowl", 133], ["group chat", 123], ["notre dame", 110], ["college football", 106]], "swear": {"total": 1875, "jar": [["fuck", 616], ["shit", 385], ["damn", 234], ["ass", 160], ["hell", 126]], "rows": [{"name": "Jackson", "v": 4.33, "x": "335 swears · fav: “fuck”"}, {"name": "Quentin", "v": 4.04, "x": "258 swears · fav: “fuck”"}, {"name": "Harry", "v": 3.73, "x": "428 swears · fav: “fuck”"}, {"name": "Tyler", "v": 3.56, "x": "488 swears · fav: “fuck”"}, {"name": "Tristan", "v": 3.31, "x": "136 swears · fav: “fuck”"}, {"name": "Beau", "v": 2.45, "x": "230 swears · fav: “fuck”"}]}, "polite": [{"name": "Tristan", "v": 1.22, "x": "sorry 19 · congrats 12 · thanks 11 · please 8"}, {"name": "Quentin", "v": 0.97, "x": "sorry 21 · please 16 · congrats 14 · thanks 11"}, {"name": "Jackson", "v": 0.93, "x": "sorry 25 · please 23 · thanks 17 · congrats 7"}], "teams": [["Ole Miss", 376], ["Michigan", 341], ["Texas", 336], ["Oregon", 299], ["Alabama", 291], ["Patriots", 258]], "media": {"photos": 985, "videos": 48, "gifs": 142, "links": 559, "boards": {"📸 Photographer": [{"name": "Tyler", "v": 396, "x": ""}], "🎞️ GIF dealer": [{"name": "Tyler", "v": 67, "x": ""}], "🔗 Link dropper": [{"name": "Jackson", "v": 156, "x": "X 112 · TikTok 0 · YouTube 9"}]}, "x_king": {"name": "Jackson", "n": 112}}, "awards": {"travel": {"title": "✈️ Constantly out of town", "rows": [{"name": "Tristan", "v": 2.43, "x": "10 msgs"}, {"name": "Quentin", "v": 1.41, "x": "9 msgs"}, {"name": "Harry", "v": 1.31, "x": "15 msgs"}], "quote": {"name": "Tristan", "text": "I’m very thankful my plane has starlink We had a 1.5 hour group delay out of Seattle But I’m able to watch red zone. So it’s all good"}}, "goout": {"title": "🍻 Always trying to go out", "rows": [{"name": "Quentin", "v": 0.63, "x": "4 msgs"}, {"name": "Jackson", "v": 0.13, "x": "1 msgs"}, {"name": "Beau", "v": 0.11, "x": "1 msgs"}], "quote": {"name": "Quentin", "text": "I really want to go to a game there. I’ve always wanted to see that stadium it seems really cool. Has anyone been?"}}, "watch": {"title": "📺 Who's watching the game", "rows": [{"name": "Quentin", "v": 1.41, "x": "9 msgs"}, {"name": "Harry", "v": 0.96, "x": "11 msgs"}, {"name": "Tristan", "v": 0.73, "x": "3 msgs"}], "quote": {"name": "Quentin", "text": "Is anyone watching Michigan? Worst roughing I’ve ever seen"}}}, "supers": [{"title": "😂 LOL machine", "name": "Jackson", "v": 5.3, "x": "410 lols/hahas/😂"}, {"title": "🫠 Emoji overlord", "name": "Tyler", "v": 2.13, "x": "292 emoji"}, {"title": "🦉 Night owl", "name": "Tyler", "v": 2.35, "x": "323 msgs midnight–5am"}, {"title": "🐓 Early bird", "name": "Tyler", "v": 9.52, "x": "1,306 msgs 5–8am"}, {"title": "📢 ALL-CAPS yeller", "name": "Tyler", "v": 2.31, "x": "317 shouted msgs"}, {"title": "❓ Question master", "name": "Tyler", "v": 12.42, "x": "1,705 questions"}, {"title": "📜 Novelist", "name": "Tristan", "v": 11.71, "x": "46,921 words"}, {"title": "✂️ Man of few words", "name": "Jackson", "v": 6.68, "x": "507 one-word texts"}, {"title": "🙌 Hype man", "name": "Jackson", "v": 0.65, "x": "50 fellas/boys/bro"}, {"title": "🗣️ Most talked about", "name": "Beau", "v": 813, "x": ""}], "players": [{"name": "Tyler", "rank": 1, "msgs": 13725, "share": "26.0% of chat", "rec": 6540, "rec_rate": 47.65, "gave": 4743, "laughs": 3063, "sig": ["tho", "walpole", "maye"], "team": "Michigan", "awards": ["🫠 Emoji overlord", "🦉 Night owl", "🐓 Early bird"]}, {"name": "Harry", "rank": 2, "msgs": 11479, "share": "21.7% of chat", "rec": 4975, "rec_rate": 43.34, "gave": 5289, "laughs": 1695, "sig": ["mean", "cause", "honestly"], "team": "Texas", "awards": []}, {"name": "Beau", "rank": 3, "msgs": 9382, "share": "17.8% of chat", "rec": 3949, "rec_rate": 42.09, "gave": 9064, "laughs": 1690, "sig": ["bc", "somebody", "everybody"], "team": "Ole Miss", "awards": ["🗣️ Most talked about"]}, {"name": "Jackson", "rank": 4, "msgs": 7731, "share": "14.6% of chat", "rec": 5869, "rec_rate": 75.92, "gave": 2723, "laughs": 2851, "sig": ["cuz", "fuckin", "bro"], "team": "Texas", "awards": ["😂 LOL machine", "✂️ Man of few words", "🙌 Hype man"]}, {"name": "Quentin", "rank": 5, "msgs": 6384, "share": "12.1% of chat", "rec": 4129, "rec_rate": 64.68, "gave": 4597, "laughs": 1498, "sig": ["tho", "insane", "wr"], "team": "Michigan", "awards": ["🍻 Always trying to go out", "📺 Who's watching the game", "‼️ Most emphasized (per msg)"]}, {"name": "Tristan", "rank": 6, "msgs": 4107, "share": "7.8% of chat", "rec": 1806, "rec_rate": 43.97, "gave": 852, "laughs": 674, "sig": ["st", "season", "plucky"], "team": "Oregon", "awards": ["📜 Novelist", "✈️ Constantly out of town", "🙏 Most polite"]}]}</script>
 <script>
-const DECKS = [{"key": "y2026", "label": "2026", "slides": [{"src": "s/2026/01.webp", "w": 430, "h": 898}, {"src": "s/2026/02.webp", "w": 430, "h": 907}, {"src": "s/2026/03.webp", "w": 430, "h": 905}, {"src": "s/2026/04.webp", "w": 430, "h": 913}, {"src": "s/2026/05.webp", "w": 430, "h": 892}, {"src": "s/2026/06.webp", "w": 430, "h": 636}, {"src": "s/2026/07.webp", "w": 430, "h": 571}, {"src": "s/2026/08.webp", "w": 430, "h": 854}, {"src": "s/2026/09.webp", "w": 430, "h": 844}, {"src": "s/2026/10.webp", "w": 430, "h": 911}, {"src": "s/2026/11.webp", "w": 430, "h": 807}, {"src": "s/2026/12.webp", "w": 430, "h": 910}, {"src": "s/2026/13.webp", "w": 430, "h": 723}, {"src": "s/2026/14.webp", "w": 430, "h": 613}, {"src": "s/2026/15.webp", "w": 430, "h": 744}, {"src": "s/2026/16.webp", "w": 430, "h": 898}, {"src": "s/2026/17.webp", "w": 430, "h": 814}, {"src": "s/2026/18.webp", "w": 430, "h": 644}, {"src": "s/2026/19.webp", "w": 430, "h": 832}, {"src": "s/2026/20.webp", "w": 430, "h": 583}, {"src": "s/2026/21.webp", "w": 430, "h": 595}, {"src": "s/2026/22.webp", "w": 430, "h": 764}, {"src": "s/2026/23.webp", "w": 430, "h": 765}, {"src": "s/2026/24.webp", "w": 430, "h": 764}, {"src": "s/2026/25.webp", "w": 430, "h": 765}, {"src": "s/2026/26.webp", "w": 430, "h": 668}, {"src": "s/2026/27.webp", "w": 430, "h": 582}]}];
-const deck = document.getElementById('deck'), tabs = document.getElementById('tabs');
-let cur = null, idx = 0;
-function layout(){
-  const h = document.querySelector('header').offsetHeight;
-  deck.style.top = h + 'px';
+const D = JSON.parse(document.getElementById('data').textContent);
+const X = D.ex, T = D.totals;
+const f = n => Number(n).toLocaleString('en-US');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hr = h => h === 0 ? '12am' : h < 12 ? h + 'am' : h === 12 ? '12pm' : (h - 12) + 'pm';
+const money = n => '$' + f(n);
+
+// palettes: bg, ink, accent, light-ink?
+const PAL = {
+  pink:   ['#ff4fa0', '#14000b', '#ffe14d', 0],
+  lime:   ['#c8f53c', '#0f1405', '#2b59ff', 0],
+  blue:   ['#2b59ff', '#ffffff', '#c8f53c', 1],
+  orange: ['#ff7429', '#170700', '#ffd1f0', 0],
+  purple: ['#7a2cf5', '#ffffff', '#ff9ad5', 1],
+  yellow: ['#ffd60a', '#151200', '#ff4fa0', 0],
+  black:  ['#0b0b0f', '#ffffff', '#c8f53c', 1],
+  teal:   ['#00c9a7', '#00211c', '#ffffff', 0],
+  red:    ['#ff3b30', '#ffffff', '#ffd60a', 1],
+  cream:  ['#fff1dc', '#1b1206', '#ff7429', 0],
+};
+
+let I = 0;
+const a = (html, cls = '', i = 0, tag = 'div') => `<${tag} class="a ${cls}" style="--i:${i}">${html}</${tag}>`;
+const N = (n, fmt) => `<span data-n="${n}" data-f="${fmt || ''}">0</span>`;
+const shapes = (kind, acc) => {
+  const k = kind || 0;
+  const sets = [
+    `<div class="blob" style="width:260px;height:260px;right:-90px;top:-70px;background:${acc};opacity:.9"></div><div class="ring" style="width:150px;height:150px;left:-60px;bottom:40px;border-color:${acc}"></div>`,
+    `<svg class="wave" style="bottom:70px" viewBox="0 0 400 120"><path stroke="${acc}" d="M0 60 Q 50 0 100 60 T 200 60 T 300 60 T 400 60"/></svg><div class="blob" style="width:120px;height:120px;left:-40px;top:90px;background:${acc};opacity:.85"></div>`,
+    `<div class="sq" style="width:130px;height:130px;right:-30px;bottom:60px;background:${acc};border-radius:28px;opacity:.9"></div><div class="blob" style="width:70px;height:70px;left:24px;top:70px;background:${acc}"></div>`,
+    `<div class="ring" style="width:330px;height:330px;right:-170px;top:30%;border-color:${acc};border-width:26px"></div>`,
+    `<svg class="wave" style="top:40px" viewBox="0 0 400 120"><path stroke="${acc}" d="M0 90 C 80 -20, 160 140, 240 40 S 360 0, 400 60"/></svg>`,
+  ];
+  return sets[k % sets.length];
+};
+function bars(rows, opts = {}) {
+  const max = Math.max(...rows.map(r => r.v)) || 1;
+  return rows.map((r, j) => a(`<div class="row ${j === 0 ? 'first' : ''}"><span class="nm">${esc(r.name)}</span>
+    <span class="bar"><i style="--w:${Math.max(4, 100 * r.v / max)}%;transition-delay:${200 + j * 130}ms"></i></span>
+    <span class="v">${opts.fmt ? opts.fmt(r.v) : f(r.v)}</span></div>`, 'left', j + (opts.d || 0))).join('');
 }
-function load(key, i = 0){
-  cur = key;
-  tabs.innerHTML = DECKS.map(d => `<button data-k="${d.key}" class="${d.key===key?'on':''}">${d.label}</button>`).join('');
-  const d = DECKS.find(d => d.key === key);
-  deck.innerHTML = d.slides.map((s, n) => `<section class="slide"><img src="${s.src}" width="${s.w}" height="${s.h}" alt="${d.label} slide ${n+1}" ${n>1?'loading="lazy"':''} decoding="async"></section>`).join('');
-  layout();
-  const on = tabs.querySelector('.on'); if (on) on.scrollIntoView({inline:'center', block:'nearest'});
-  requestAnimationFrame(() => { deck.scrollLeft = i * deck.clientWidth; update(); });
+function quote(q, i = 2, extra = '') {
+  if (!q) return '';
+  const cls = q.text.length > 120 ? 'l' : q.text.length > 70 ? 'm' : '';
+  return a(`<div class="quote"><div class="t ${cls}">${esc(q.text)}</div><div class="by"><span>— ${esc(q.name)}</span><span>${extra || (q.n ? q.n + ' reactions' : '')}</span></div></div>`, 'pop', i);
 }
-function update(){
-  const d = DECKS.find(d => d.key === cur);
-  idx = Math.round(deck.scrollLeft / deck.clientWidth);
-  idx = Math.max(0, Math.min(d.slides.length - 1, idx));
-  document.getElementById('count').textContent = `${idx+1} / ${d.slides.length}`;
-  document.getElementById('bar').style.width = `${100*(idx+1)/d.slides.length}%`;
-  document.getElementById('prev').disabled = idx === 0;
-  document.getElementById('next').disabled = idx === d.slides.length - 1;
-  history.replaceState(null, '', `#${cur}/${idx+1}`);
+const rain = (ch, n = 22) => Array.from({length: n}, () => `<span class="fall" style="left:${Math.random() * 100}%;animation-duration:${3 + Math.random() * 4}s;animation-delay:${-Math.random() * 6}s;font-size:${22 + Math.random() * 22}px">${ch}</span>`).join('');
+const confetti = (cols, n = 40) => Array.from({length: n}, () => `<span class="conf" style="left:${Math.random() * 100}%;background:${cols[Math.floor(Math.random() * cols.length)]};animation-duration:${2.5 + Math.random() * 3.5}s;animation-delay:${-Math.random() * 6}s"></span>`).join('');
+
+const S = [];
+const add = (pal, html, extra = {}) => S.push({pal, html, ...extra});
+
+// ---------- slides ----------
+add('black', `${confetti(['#ff4fa0', '#c8f53c', '#2b59ff', '#ffd60a', '#ff7429'])}
+  ${a(`<div class="k">${esc(D.title)}</div>`, '', 0)}
+  <div class="gap"></div>
+  ${a(`<div class="mega" style="font-size:120px;color:#c8f53c">${D.year}</div>`, 'zoom', 1)}
+  ${a(`<div class="h" style="font-size:54px">WRAPPED</div>`, 'pop', 3)}
+  <div class="gap2"></div>
+  ${a(`<div class="p">${f(T.msgs)} messages. ${T.people} legends.<br>One group chat.</div>`, '', 5)}
+  ${D.partial ? a(`<div class="p s" style="opacity:.6;margin-top:8px">Jan 1 – ${X.last_date}</div>`, '', 6) : ''}
+  <div class="tap">tap to start →</div>`);
+
+add('lime', `${shapes(0, '#2b59ff')}
+  ${a(`<div class="k">This year the chat sent</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="mega">${N(T.msgs)}</div>`, 'zoom', 1)}
+  ${a(`<div class="h s">messages</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div class="p">That's about <b>${f(X.per_day)} a day</b>. Every single day. You were quiet on only ${X.days_span - X.days_active} of ${X.days_span} days.</div>`, '', 4)}
+  <div class="gap"></div>${a(`<div class="p">Plus <b>${f(T.words)}</b> words. That's ${Math.round(T.words / 90000)} novels. None of them good.</div>`, '', 6)}`);
+
+add('pink', `${shapes(1, '#ffe14d')}
+  ${a(`<div class="k">The busiest day of the year</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h" style="font-size:46px">${esc(X.busiest_day.date)}</div>`, 'pop', 1)}
+  ${a(`<div class="p">a ${X.busiest_day.dow}</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div class="mega m">${N(X.busiest_day.n)}</div>`, 'zoom', 3)}
+  ${a(`<div class="h xs">messages in one day</div>`, '', 4)}<div class="gap"></div>
+  ${a(`<div class="p">${X.busiest_day.team ? `The topic? <b>${esc(X.busiest_day.team)}</b>. ` : ''}${esc(X.busiest_day.who)} led the charge.</div>`, '', 6)}`);
+
+{
+  const max = Math.max(...X.months.map(m => m[1]));
+  const pk = X.months.reduce((b, m) => m[1] > b[1] ? m : b);
+  add('blue', `${shapes(4, '#c8f53c')}
+    ${a(`<div class="k">Month by month</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="h s"><span class="under" style="--acc:#c8f53c33">${pk[0]}</span> was peak chat.</div>`, '', 1)}
+    <div class="gap2"></div>
+    ${a(`<div class="cols">${X.months.map(m => `<div class="${m === pk ? 'pk' : ''}"><i style="--h:${100 * m[1] / max}%"></i><span>${m[0][0]}</span></div>`).join('')}</div>`, '', 2)}
+    <div class="gap"></div>
+    ${a(`<div class="p s">${f(pk[1])} messages in ${pk[0]}. Football season does things to people.</div>`, '', 4)}`);
 }
-function go(n){ deck.scrollTo({left: n * deck.clientWidth, behavior: 'smooth'}); }
-let t; deck.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, {passive:true});
-tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) load(b.dataset.k); });
-document.getElementById('prev').onclick = () => go(idx - 1);
-document.getElementById('next').onclick = () => go(idx + 1);
-addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') go(idx + 1);
-  if (e.key === 'ArrowLeft') go(idx - 1);
+
+{
+  const max = Math.max(...X.hours);
+  add('purple', `${shapes(2, '#ff9ad5')}
+    ${a(`<div class="k">When the chat comes alive</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="mega m">${hr(X.peak_hour)}</div>`, 'zoom', 1)}
+    ${a(`<div class="p">is prime time. ${esc(X.busiest_wday)}s are the loudest; ${esc(X.quiet_wday)}s, the quietest.</div>`, '', 2)}<div class="gap2"></div>
+    ${a(`<div class="clock">${X.hours.map((v, h) => `<i class="${h === X.peak_hour ? 'pk' : ''}" style="--h:${Math.max(3, 100 * v / max)}%;transition-delay:${h * 25}ms"></i>`).join('')}</div>
+      <div class="ticks"><span>12am</span><span>6am</span><span>noon</span><span>6pm</span><span>11pm</span></div>`, '', 3)}
+    <div class="gap"></div>
+    ${a(`<div class="p s">Wildest hour: <b>${f(X.busiest_hour.n)} messages</b> on ${esc(X.busiest_hour.label)}.</div>`, '', 5)}`);
+}
+
+add('yellow', `${shapes(3, '#ff4fa0')}
+  ${a(`<div class="k">The yappers</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h"><span class="hl"><span>${esc(D.volume[0].name)}</span></span><br>cannot stop.</div>`, 'pop', 1)}<div class="gap"></div>
+  ${a(`<div class="p">${esc(D.volume[0].x)}. That's one in every ${Math.round(100 / parseFloat(D.volume[0].x))} texts.</div>`, '', 2)}<div class="gap2"></div>
+  ${bars(D.volume, {d: 3})}`);
+
+add('orange', `${shapes(1, '#ffd1f0')}
+  ${a(`<div class="k">Longest monologue</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="mega">${N(X.rant.n)}</div>`, 'zoom', 1)}
+  ${a(`<div class="h s">texts in a row from ${esc(X.rant.who)}</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div class="p">No replies. No breaks. Just vibes. (${esc(X.rant.date)})</div>`, '', 4)}<div class="gap2"></div>
+  ${a(`<div class="k">Longest silence</div>`, '', 5)}
+  ${a(`<div class="h s">${X.silence.hours} hours</div>`, '', 6)}
+  ${a(`<div class="p s">after ${esc(X.silence.from)}. ${esc(X.silence.broken_by)} finally broke it${X.silence.text ? `: “${esc(X.silence.text)}”` : '.'}</div>`, '', 7)}`);
+
+add('black', `${a(`<div class="k">First text of ${D.year}</div>`, '', 0)}<div class="gap2"></div>
+  ${quote({name: X.first.who, text: X.first.text}, 1, esc(X.first.when))}
+  <div class="gap2"></div>${a(`<div class="p" style="opacity:.75">And it only went downhill from there.</div>`, '', 3)}`);
+
+{
+  const R = D.react;
+  const order = ['laugh', 'emph', 'love', 'like', 'dislike', 'question'].filter(k => R[k]);
+  add('teal', `${shapes(0, '#ffffff')}
+    ${a(`<div class="k">Tapbacks</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="mega">${N(T.reactions)}</div>`, 'zoom', 1)}
+    ${a(`<div class="h xs">reactions handed out</div>`, '', 2)}<div class="gap2"></div>
+    ${a(`<div class="grid">${order.map(k => `<div class="tile"><div class="v">${R[k].icon} ${N(R[k].total)}</div><div class="x">${esc(R[k].label)}</div></div>`).join('')}</div>`, '', 3)}
+    <div class="gap"></div>${a(`<div class="p s"><b>${esc(D.top_giver.name)}</b> gave ${f(D.top_giver.n)} of them. Thumbs must be sore.</div>`, '', 5)}`);
+}
+
+add('yellow', `${rain('😂', 20)}
+  ${a(`<div class="k">Funniest in the chat</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h" style="font-size:52px">${esc(D.laugh.rows[0].name)}</div>`, 'pop', 1)}
+  ${a(`<div class="p">${D.laugh.rows[0].v} 😂 per 100 texts — ${esc(D.laugh.rows[0].x)}.</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div class="k">Biggest laugh of the year</div>`, '', 3)}<div class="gap"></div>
+  ${quote(D.laugh.quote, 4, D.laugh.quote ? D.laugh.quote.n + ' 😂' : '')}`);
+
+add('red', `${shapes(2, '#ffd60a')}
+  ${a(`<div class="k">‼️ Most emphasized</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h" style="font-size:50px">${esc(D.emph.rows[0].name)}</div>`, 'pop', 1)}
+  ${a(`<div class="p">Says things people feel the need to shout back. ${D.emph.rows[0].v} ‼️ per 100 texts.</div>`, '', 2)}<div class="gap2"></div>
+  ${quote(D.emph.quote, 3, D.emph.quote ? D.emph.quote.n + ' ‼️' : '')}`);
+
+add('pink', `${rain('❤️', 14)}
+  ${a(`<div class="k">The most loved message</div>`, '', 0)}<div class="gap2"></div>
+  ${quote(D.love.quote || D.most, 1, (D.love.quote || D.most) ? (D.love.quote || D.most).n + ' ❤️' : '')}
+  <div class="gap2"></div>${a(`<div class="p">Most ❤️ per text overall: <b>${esc(D.love.rows[0].name)}</b>. Soft. We see you.</div>`, '', 3)}`);
+
+if (D.dislike.quote) add('black', `${a(`<div class="k">👎 Most disliked take</div>`, '', 0)}<div class="gap2"></div>
+  ${quote(D.dislike.quote, 1, D.dislike.quote.n + ' 👎')}<div class="gap2"></div>
+  ${a(`<div class="p" style="opacity:.8">Chief hater: <b>${esc(D.dislike.giver)}</b>, the most 👎s given.</div>`, '', 3)}`);
+
+add('blue', `${shapes(3, '#c8f53c')}
+  ${a(`<div class="k">Biggest fan</div>`, '', 0)}<div class="gap2"></div>
+  ${a(`<div class="vs"><span class="who">${esc(D.fan.g)}</span><span class="arrow">→</span><span class="who">${esc(D.fan.r)}</span></div>`, 'pop', 1)}<div class="gap"></div>
+  ${a(`<div class="mega m">${N(D.fan.n)}</div>`, 'zoom', 2)}
+  ${a(`<div class="h xs">reactions. ${Math.round(D.fan.share)}% of everything ${esc(D.fan.g)} tapped.</div>`, '', 3)}
+  ${D.fan_lift[0] ? `<div class="gap2"></div>${a(`<div class="p s">Pound for pound, the most devoted fan is <b>${esc(D.fan_lift[0].g)}</b>, who reacts to <b>${esc(D.fan_lift[0].r)}</b> ${D.fan_lift[0].lift}× more than you'd expect.</div>`, '', 5)}` : ''}`);
+
+{
+  const max = D.words[0][1];
+  add('lime', `${a(`<div class="k">The words of ${D.year}</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="h s">You talked about the <span class="hl"><span>${esc(D.words[0][0])}</span></span>. A lot.</div>`, '', 1)}<div class="gap2"></div>
+    <div class="cloud">${D.words.slice(0, 16).map(([w, n], j) => `<span class="chip a pop" style="--i:${j * .5 + 2};font-size:${13 + 20 * Math.sqrt(n / max)}px">${esc(w)}</span>`).join('')}</div>
+    <div class="gap2"></div>${a(`<div class="p s">Top phrase: <b>“${esc(D.phrases[0][0])}”</b>, ${f(D.phrases[0][1])} times. Then “${esc(D.phrases[1][0])}” and “${esc(D.phrases[2][0])}”.</div>`, '', 12)}`);
+}
+
+add('purple', `${shapes(4, '#ff9ad5')}
+  ${a(`<div class="k">Signature words</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h xs">The words each of you uses way more than anyone else</div>`, '', 1)}<div class="gap2"></div>
+  ${D.players.filter(p => p.sig.length).map((p, j) => a(`<div class="award"><div class="w"><b>${esc(p.name)}</b><span>${p.sig.map(w => '“' + esc(w) + '”').join(' · ')}</span></div></div>`, 'left', j + 2)).join('')}`);
+
+add('red', `${rain('🤬', 10)}
+  ${a(`<div class="k">The swear jar</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="mega">${N(D.swear.total, '$')}</div>`, 'zoom', 1)}
+  ${a(`<div class="p">at a dollar a swear. Favorite word, by a mile: “${esc(D.swear.jar[0][0])}” (${f(D.swear.jar[0][1])}×).</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div class="k">Filthiest mouth · swears per 100 texts</div>`, '', 3)}
+  ${bars(D.swear.rows.slice(0, 4), {d: 4, fmt: v => v.toFixed(1)})}`);
+
+add('cream', `${shapes(0, '#ff7429')}
+  ${a(`<div class="k">Meanwhile, the most polite</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h" style="font-size:52px">${esc(D.polite[0].name)}</div>`, 'pop', 1)}
+  ${a(`<div class="p">${esc(D.polite[0].x)}</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div class="p s">Please, thanks, sorry and congrats, counted per 100 texts. Everyone else: ${D.polite.slice(1).map(r => esc(r.name) + ' ' + r.v.toFixed(2)).join(', ')}…</div>`, '', 3)}`);
+
+// ---------- FOOTBALL ----------
+const FB = X.football;
+add('black', `${rain('🏈', 16)}
+  ${a(`<div class="k">Part two</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h" style="font-size:64px;color:#c8f53c">FOOT<br>BALL.</div>`, 'zoom', 1)}<div class="gap2"></div>
+  ${a(`<div class="p">Let's be honest, this is a football chat with occasional life updates.</div>`, '', 3)}`);
+
+add('lime', `${shapes(3, '#2b59ff')}
+  ${a(`<div class="k">Football ate the chat</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="mega">${N(FB.msgs)}</div>`, 'zoom', 1)}
+  ${a(`<div class="h xs">messages about football, ${FB.share}% of everything</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div class="grid">${FB.terms.slice(0, 6).map(([k, v]) => `<div class="tile"><div class="v">${N(v)}</div><div class="x">${esc(k)}${k === 'QB' ? ' mentions' : ''}</div></div>`).join('')}</div>`, 'pop', 3)}`);
+
+{
+  const L = FB.league.filter(([, v]) => v > 0).slice(0, 5);
+  const lab = {College: '🏈 CFB', NFL: '🏟 NFL', NBA: '🏀 NBA', MLB: '⚾️ MLB', Soccer: '⚽️ Soccer', NHL: '🏒 NHL'};
+  const cf = (FB.league.find(l => l[0] === 'College') || [0, 0])[1], nf = (FB.league.find(l => l[0] === 'NFL') || [0, 1])[1];
+  add('blue', `${shapes(1, '#c8f53c')}
+    ${a(`<div class="k">Saturdays > Sundays</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="h s">College football got <span style="color:#c8f53c">${(cf / Math.max(1, nf)).toFixed(1)}×</span> the mentions of the NFL.</div>`, '', 1)}<div class="gap2"></div>
+    ${bars(L.map(([k, v]) => ({name: lab[k] || k, v})), {d: 2})}
+    <div class="gap"></div>${a(`<div class="p s">Team mentions by league. Everything else barely registers.</div>`, '', 8)}`);
+}
+
+add('orange', `${shapes(4, '#ffd1f0')}
+  ${a(`<div class="k">College guy or NFL guy?</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h xs">Share of each person's team talk</div>`, '', 1)}<div class="gap2"></div>
+  ${FB.split.map((r, j) => a(`<div class="row" style="grid-template-columns:78px 1fr"><span class="nm">${esc(r.name)}</span>
+    <span class="bar" style="display:flex;height:26px"><i style="--w:${r.college}%;transition-delay:${200 + j * 120}ms;display:flex;align-items:center;padding-left:7px;font-size:12px;background:var(--ink);color:var(--bg);white-space:nowrap">${r.college}% CFB</i></span></div>`, 'left', j + 2)).join('')}
+  <div class="gap"></div>${a(`<div class="p s"><b>${esc(FB.split[0].name)}</b> is the most college-pilled. <b>${esc(FB.split[FB.split.length - 1].name)}</b> is the chat's resident NFL guy (${FB.split[FB.split.length - 1].nfl}% NFL).</div>`, '', 10)}`);
+
+{
+  add('pink', `${shapes(0, '#ffe14d')}
+    ${a(`<div class="k">Most-mentioned teams</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="h s">${esc(D.teams[0][0])} lives rent-free in this chat.</div>`, '', 1)}<div class="gap2"></div>
+    ${bars(D.teams.map(([name, v]) => ({name, v})), {d: 2})}
+    <div class="gap"></div>${a(`<div class="p s">Mentions only. Love or hate, we can't tell.</div>`, '', 9)}`);
+}
+
+add('teal', `${a(`<div class="k">Everybody's #1 team</div>`, '', 0)}<div class="gap2"></div>
+  ${D.players.filter(p => p.team).map((p, j) => a(`<div class="award"><div class="e">🏈</div><div class="w"><b>${esc(p.name)}</b><span>${esc(p.team)}</span></div></div>`, 'left', j + 1)).join('')}`);
+
+if (FB.people.length) add('purple', `${shapes(2, '#ff9ad5')}
+  ${a(`<div class="k">Most-talked-about players & coaches</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h s">${esc(FB.people[0].name)} was the main character.</div>`, '', 1)}<div class="gap"></div>
+  ${FB.people.slice(0, 7).map((r, j) => a(`<div class="row" style="grid-template-columns:1fr 46px;margin:5px 0"><span class="nm" style="font-size:17px">${j + 1}. ${esc(r.name)} <span style="opacity:.65;font-size:12px;font-weight:700">· ${esc(r.top)}'s favorite</span></span><span class="v">${f(r.v)}</span></div>`, 'left', j + 2)).join('')}`);
+
+if (FB.avg.Sat) add('yellow', `${shapes(1, '#ff4fa0')}
+  ${a(`<div class="k">Game days</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h s">Football Saturdays hit different.</div>`, '', 1)}<div class="gap2"></div>
+  ${bars([
+    {name: 'Fall Sat', v: FB.avg.Sat}, {name: 'Fall Sun', v: FB.avg.Sun || 0},
+    {name: 'Fall wkday', v: FB.avg.wk || 0}, {name: 'Offseason', v: FB.avg.off || 0},
+  ].filter(r => r.v), {d: 2})}
+  ${a(`<div class="p s" style="margin-top:4px;opacity:.8">average messages per day</div>`, '', 7)}<div class="gap2"></div>
+  ${FB.top_sat ? a(`<div class="p">Biggest Saturday: <b>${esc(FB.top_sat.date)}</b>, ${f(FB.top_sat.n)} messages${FB.top_sat.team ? ` (mostly ${esc(FB.top_sat.team)})` : ''}.</div>`, '', 8) : ''}`);
+
+add('red', `${shapes(3, '#ffd60a')}
+  ${a(`<div class="k">Football awards</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="award"><div class="e">🧠</div><div class="w"><b>Football brain</b><span>${esc(FB.brain[0].name)}</span><small>${FB.brain[0].v}% of their texts are football</small></div></div>`, 'left', 1)}
+  ${FB.bettor[0] ? a(`<div class="award"><div class="e">🎰</div><div class="w"><b>Degenerate bettor</b><span>${esc(FB.bettor[0].name)}</span><small>${FB.bettor[0].n} parlay/spread/bet texts · ${f(FB.bet_total)} in the chat</small></div></div>`, 'left', 2) : ''}
+  ${FB.fantasy[0] ? a(`<div class="award"><div class="e">📋</div><div class="w"><b>Fantasy degen</b><span>${esc(FB.fantasy[0].name)}</span><small>${FB.fantasy[0].n} fantasy texts · ${f(FB.fantasy_total)} total</small></div></div>`, 'left', 3) : ''}
+  ${a(`<div class="award"><div class="e">📺</div><div class="w"><b>Who's watching the game</b><span>${esc((D.awards.watch && D.awards.watch.rows[0] || {}).name || '—')}</span></div></div>`, 'left', 4)}
+  <div class="gap"></div>${a(`<div class="p s">Least football per text: <b>${esc(FB.brain[FB.brain.length - 1].name)}</b> (${FB.brain[FB.brain.length - 1].v}%). Suspicious.</div>`, '', 6)}`);
+
+{
+  const M = D.media, B = M.boards;
+  const ph = Object.values(B)[0][0], gif = Object.values(B)[1][0], ln = Object.values(B)[2][0];
+  add('lime', `${shapes(2, '#2b59ff')}
+    ${a(`<div class="k">Camera roll</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="grid">
+      <div class="tile"><div class="v">📸 ${N(M.photos)}</div><div class="x">photos</div></div>
+      <div class="tile"><div class="v">🎞 ${N(M.gifs)}</div><div class="x">GIFs</div></div>
+      <div class="tile"><div class="v">🔗 ${N(M.links)}</div><div class="x">links</div></div>
+      <div class="tile"><div class="v">🎥 ${N(M.videos)}</div><div class="x">videos</div></div></div>`, 'pop', 1)}<div class="gap2"></div>
+    ${a(`<div class="award"><div class="e">📸</div><div class="w"><b>Photographer</b><span>${esc(ph.name)}</span><small>${f(ph.v)} photos</small></div></div>`, 'left', 3)}
+    ${a(`<div class="award"><div class="e">🎞</div><div class="w"><b>GIF dealer</b><span>${esc(gif.name)}</span><small>${f(gif.v)} GIFs</small></div></div>`, 'left', 4)}
+    ${a(`<div class="award"><div class="e">𝕏</div><div class="w"><b>Doomscroller-in-chief</b><span>${esc(M.x_king.name)}</span><small>${f(M.x_king.n)} X links</small></div></div>`, 'left', 5)}`);
+}
+
+for (const [key, pal, emoji, line] of [
+  ['travel', 'blue', '✈️', 'Wheels up, as usual.'],
+]) {
+  const A = D.awards[key];
+  if (!A || !A.rows.length) continue;
+  add(pal, `${rain(emoji, 8)}
+    ${a(`<div class="k">${esc(A.title.replace(/^\S+\s/, ''))}</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="h" style="font-size:50px">${esc(A.rows[0].name)}</div>`, 'pop', 1)}
+    ${a(`<div class="p">${line}</div>`, '', 2)}<div class="gap2"></div>
+    ${A.quote ? quote({name: A.quote.name, text: A.quote.text}, 3, 'Exhibit A') : ''}
+    <div class="gap"></div>${a(`<div class="p s" style="opacity:.7">Keyword-based. Rough science.</div>`, '', 5)}`);
+}
+
+add('yellow', `${shapes(3, '#ff4fa0')}
+  ${a(`<div class="k">The superlatives</div>`, '', 0)}<div class="gap"></div>
+  ${D.supers.slice(0, 7).map((s, j) => a(`<div class="award"><div class="e">${s.title.split(' ')[0]}</div><div class="w"><b>${esc(s.title.replace(/^\S+\s/, ''))}</b><span>${esc(s.name)}</span></div></div>`, 'left', j + 1)).join('')}`);
+
+// player cards
+const PP = ['pink', 'lime', 'blue', 'orange', 'purple', 'yellow', 'teal'];
+D.players.forEach((p, j) => {
+  add(PP[j % PP.length], `${shapes(j, PAL[PP[(j + 3) % PP.length]][0])}
+    ${a(`<div class="k">Player card · ${D.year}</div>`, '', 0)}<div class="gap"></div>
+    ${a(`<div class="h" style="font-size:54px">${esc(p.name)}</div>`, 'pop', 1)}
+    ${a(`<span class="rank">#${p.rank} in messages</span>`, '', 2)}<div class="gap2"></div>
+    ${a(`<div class="grid">
+      <div class="tile"><div class="l">Texts</div><div class="v">${N(p.msgs)}</div><div class="x">${esc(p.share)}</div></div>
+      <div class="tile"><div class="l">😂 Laughs got</div><div class="v">${N(p.laughs)}</div><div class="x">${(100 * p.laughs / p.msgs).toFixed(1)} per 100 texts</div></div>
+      <div class="tile"><div class="l">Top team</div><div class="v s">${esc(p.team || '—')}</div></div>
+      <div class="tile"><div class="l">Word of the year</div><div class="v s">${esc(p.sig[0] || '—')}</div></div></div>`, '', 3)}
+    <div class="gap"></div>
+    ${p.awards.length ? p.awards.map((t, k) => a(`<div class="award"><div class="e">${t.split(' ')[0]}</div><div class="w"><span style="font-size:16px">${esc(t.replace(/^\S+\s/, ''))}</span></div></div>`, 'left', 5 + k)).join('') : a(`<div class="p s">No trophies this year. There's always ${+D.year + 1}.</div>`, '', 5)}`);
 });
-addEventListener('resize', () => { layout(); deck.scrollLeft = idx * deck.clientWidth; });
-const m = location.hash.match(/^#([\w-]+)(?:\/(\d+))?/);
-const start = m && DECKS.some(d => d.key === m[1]) ? m[1] : DECKS[0].key;
-load(start, m && m[2] ? +m[2] - 1 : 0);
-setTimeout(() => document.getElementById('hint').style.opacity = 0, 1600);
+
+add('black', `${confetti(['#ff4fa0', '#c8f53c', '#2b59ff', '#ffd60a', '#ff7429'], 50)}
+  ${a(`<div class="k">That's a wrap</div>`, '', 0)}<div class="gap"></div>
+  ${a(`<div class="h" style="font-size:50px">Same chat,<br><span style="color:#c8f53c">${+D.year + 1}.</span></div>`, 'pop', 1)}<div class="gap2"></div>
+  ${a(`<div class="p">${f(T.msgs)} messages · ${f(T.reactions)} reactions · ${money(D.swear.total)} owed to the swear jar.</div>`, '', 2)}<div class="gap2"></div>
+  ${a(`<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="replay">↺ Replay</button><a class="btn ghost" href="full.html">Full scoreboard</a></div>`, '', 3)}`);
+
+// ---------- engine ----------
+const stage = document.getElementById('stage'), barsEl = document.getElementById('bars'), hdr = document.getElementById('hdr');
+stage.innerHTML = S.map((s, j) => {
+  const [bg, ink, , light] = PAL[s.pal];
+  return `<section class="slide ${light ? 'ink-l' : ''}" style="background:${bg};color:${ink};--bg:${bg};--ink:${ink}">${s.html}</section>`;
+}).join('');
+barsEl.innerHTML = S.map(() => '<i><b></b></i>').join('');
+const slides = [...stage.children];
+
+let W = 360, H = 640, sc = 1;
+function fit() {
+  const vw = innerWidth, vh = innerHeight;
+  sc = Math.min(vw / 360, vh / 640);
+  W = Math.min(vw / sc, 430); H = vh / sc;
+  const left = (vw - W * sc) / 2;
+  Object.assign(stage.style, {width: W + 'px', height: H + 'px', transform: `scale(${sc})`, left: left + 'px'});
+  Object.assign(barsEl.style, {width: (W - 20) + 'px', left: (left + 10 * sc) + 'px', top: `calc(env(safe-area-inset-top) + ${8 * sc}px)`, transform: `scale(${sc})`, transformOrigin: '0 0'});
+  barsEl.style.width = (W - 20) + 'px';
+  Object.assign(hdr.style, {width: (W - 20) + 'px', left: (left + 10 * sc) + 'px', top: `calc(env(safe-area-inset-top) + ${16 * sc}px)`, transform: `scale(${sc})`});
+}
+addEventListener('resize', fit); fit();
+
+function count(el) {
+  const n = +el.dataset.n, pre = el.dataset.f === '$' ? '$' : '';
+  const t0 = performance.now(), dur = 1400;
+  const step = t => {
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = pre + f(Math.round(n * e));
+    if (k < 1 && el.isConnected && el.closest('.slide.on')) requestAnimationFrame(step); else el.textContent = pre + f(n);
+  };
+  requestAnimationFrame(step);
+}
+function show(n) {
+  n = Math.max(0, Math.min(S.length - 1, n));
+  slides.forEach((s, j) => s.classList.toggle('on', j === n));
+  const cur = slides[n];
+  // restart animations
+  cur.querySelectorAll('.a').forEach(el => { el.style.animation = 'none'; el.offsetHeight; el.style.animation = ''; });
+  cur.querySelectorAll('[data-n]').forEach(count);
+  [...barsEl.children].forEach((b, j) => { b.className = j < n ? 'done' : j === n ? 'cur' : ''; });
+  const [bg, , , light] = PAL[S[n].pal];
+  barsEl.classList.toggle('dark', !light); hdr.style.color = light ? '#fff' : '#000';
+  document.getElementById('hdrT').textContent = `${D.title} · ${D.year}`;
+  document.body.style.background = bg;
+  document.querySelector('meta[name=theme-color]').content = bg;
+  I = n;
+  history.replaceState(null, '', '#' + (n + 1));
+}
+const next = () => show(I + 1), prev = () => show(I - 1);
+stage.addEventListener('click', e => {
+  if (e.target.closest('a,button')) return;
+  const r = stage.getBoundingClientRect();
+  (e.clientX - r.left) < r.width * 0.3 ? prev() : next();
+});
+let sx = 0, sy = 0, swiped = false;
+stage.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, {passive: true});
+stage.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiped = true; dx < 0 ? next() : prev(); e.preventDefault(); }
+});
+addEventListener('keydown', e => {
+  if (['ArrowRight', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft') prev();
+});
+document.addEventListener('click', e => { if (e.target.id === 'replay' || e.target.id === 'mute') show(0); });
+const start = parseInt(location.hash.slice(1), 10);
+show(Number.isFinite(start) ? start - 1 : 0);
 </script>
 </body>
 </html>
