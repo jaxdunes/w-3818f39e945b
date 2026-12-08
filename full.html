@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light dark">
+<title>The Group Chat Wrapped</title>
+<style>
+:root{
+  --bg:#eef0f3; --panel:#ffffff; --panel2:#f5f6f8; --ink:#0d1117; --muted:#5b6472; --line:#d9dde3;
+  --accent:#e8590c; --accent2:#c2410c; --led:#b45309; --track:#e6e9ee; --head:#0d1117; --headink:#ffd43b;
+  --p0:#e8590c; --p1:#0b7285; --p2:#b8860b; --p3:#2f9e44; --p4:#7048e8; --p5:#1c7ed6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not(.light){
+    --bg:#07090d; --panel:#11151c; --panel2:#171c25; --ink:#f1f3f5; --muted:#98a2b3; --line:#252c38;
+    --accent:#ff922b; --accent2:#ffa94d; --led:#ffd43b; --track:#1e2430; --head:#000; --headink:#ffd43b;
+    --p0:#ff922b; --p1:#22b8cf; --p2:#fcc419; --p3:#51cf66; --p4:#9775fa; --p5:#4dabf7;
+  }
+}
+html.export{
+  --bg:#07090d; --panel:#11151c; --panel2:#171c25; --ink:#f1f3f5; --muted:#98a2b3; --line:#252c38;
+  --accent:#ff922b; --accent2:#ffa94d; --led:#ffd43b; --track:#1e2430; --head:#000; --headink:#ffd43b;
+  --p0:#ff922b; --p1:#22b8cf; --p2:#fcc419; --p3:#51cf66; --p4:#9775fa; --p5:#4dabf7;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.cond{font-family:"Avenir Next Condensed","DIN Condensed","Arial Narrow","Roboto Condensed",-apple-system,sans-serif;font-stretch:condensed}
+.num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+nav{position:sticky;top:0;z-index:5;background:var(--head);border-bottom:3px solid var(--accent);padding:env(safe-area-inset-top) 0 0}
+nav .tabs{max-width:760px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:8px 10px;scrollbar-width:none}
+nav .tabs::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;color:#cfd4dc;text-decoration:none;font-weight:800;letter-spacing:.06em;padding:7px 12px;border-radius:6px;font-size:14px;text-transform:uppercase}
+nav a.on{background:var(--accent);color:#000}
+html.export nav{display:none}
+.hero{margin:18px 0;background:var(--head);color:#fff;border-radius:14px;padding:22px 18px 18px;border:2px solid #000;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3px,rgba(255,255,255,.025) 3px 4px);pointer-events:none}
+.hero .kick{color:var(--headink);font-weight:800;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.hero h1{margin:4px 0 2px;font-size:44px;line-height:1;font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.hero h1 span{color:var(--headink)}
+.hero .range{color:#aab2bf;font-size:13px}
+.partial{display:inline-block;margin-top:10px;background:#3b2a00;color:#ffd43b;border:1px solid #6b4f00;border-radius:6px;padding:4px 8px;font-size:12px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(4,1fr)}}
+.tile{background:#000;border:1px solid #2a2f38;border-radius:10px;padding:10px 12px}
+.tile .v{font-size:28px;font-weight:800;color:var(--headink);line-height:1.1;text-shadow:0 0 12px rgba(255,212,59,.25)}
+.tile .l{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9aa3b2;font-weight:700}
+.sec{margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+.sec h2{margin:0;font-size:26px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.sec:after{content:"";flex:1;height:4px;background:var(--accent);border-radius:2px}
+.secnote{color:var(--muted);font-size:13px;margin:-4px 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:0 0 14px;overflow:hidden}
+.card>.h{background:var(--head);color:#fff;padding:9px 14px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card>.h b{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.03em}
+.card>.h small{color:#aab2bf;font-size:11.5px;text-align:right}
+.card>.b{padding:12px 14px}
+.grid2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.sub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:0 0 6px}
+.row{display:grid;grid-template-columns:78px 1fr auto;align-items:center;gap:8px;margin:5px 0}
+.row .n{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .bar{height:20px;background:var(--track);border-radius:4px;overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:4px}
+.row .v{font-weight:800;font-size:14px;min-width:44px;text-align:right}
+.row .x{grid-column:2/4;font-size:11.5px;color:var(--muted);margin-top:-4px}
+.row.lead .n:after{content:" 🏆";font-size:12px}
+.msg{border-left:4px solid var(--accent);background:var(--panel2);border-radius:6px;padding:8px 10px;margin:8px 0}
+.msg .t{white-space:pre-wrap;word-wrap:break-word;font-size:14.5px}
+.msg .m{font-size:11.5px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
+.msg .m b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.chip span{color:var(--muted);font-weight:600;margin-left:4px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+td:first-child{white-space:nowrap}
+th{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:2px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}
+tr:last-child td{border-bottom:0}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.champ{margin:0 0 12px}
+.champ .ct{font-weight:900;font-size:13.5px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+.champ .cy{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:3px}
+.champ .cy div{background:var(--panel2);border-radius:5px;padding:4px 2px;text-align:center;border-top:3px solid var(--c,transparent)}
+.champ .cy small{display:block;font-size:10px;color:var(--muted);font-weight:700}
+.champ .cy span{display:block;font-size:11px;letter-spacing:-.01em;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sig{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:start;margin:7px 0}
+.rough{display:inline-block;background:#fff3bf;color:#7a5b00;border-radius:4px;font-size:11px;font-weight:800;padding:1px 6px;letter-spacing:.04em}
+.foot{color:var(--muted);font-size:12px;margin-top:28px;line-height:1.5}
+.big{font-size:30px;font-weight:900}
+.fan{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.fan:last-child{border-bottom:0}
+.fan .who{font-weight:800}
+.fan .who em{font-style:normal;color:var(--muted);font-weight:600;margin:0 4px}
+.fan small{color:var(--muted)}
+.row .n.emoji{font-size:22px;line-height:1}
+</style>
+</head>
+<body>
+<nav><div class="tabs" id="tabs"></div></nav>
+<main class="wrap" id="app"></main>
+<script id="data" type="application/json">{"generated": 1796762758, "periods": ["2026"], "stats": {"2026": {"key": "2026", "label": "2026", "first": 1767284388, "last": 1796755505, "counts": {"me": 7731, "p1": 13725, "p2": 9382, "p3": 11479, "p4": 6384, "p5": 4107}, "totals": {"msgs": 52808, "words": 420587, "photos": 985, "videos": 48, "gifs": 142, "links": 559, "voice": 2, "reactions": 27268, "people": 6}, "min_msgs": 528, "volume": {"title": "Messages sent", "sub": "", "rows": [{"p": "p1", "v": 13725, "x": "26.0% of chat"}, {"p": "p3", "v": 11479, "x": "21.7% of chat"}, {"p": "p2", "v": 9382, "x": "17.8% of chat"}, {"p": "me", "v": 7731, "x": "14.6% of chat"}, {"p": "p4", "v": 6384, "x": "12.1% of chat"}, {"p": "p5", "v": 4107, "x": "7.8% of chat"}], "fmt": "int", "note": ""}, "react_types": [{"key": "love", "label": "Loved", "icon": "❤️", "total": 3346, "received": {"title": "❤️ Received", "sub": "per 100 messages sent", "rows": [{"p": "me", "v": 10.13, "x": "783 total"}, {"p": "p4", "v": 7.28, "x": "465 total"}, {"p": "p5", "v": 6.84, "x": "281 total"}, {"p": "p1", "v": 6.18, "x": "848 total"}, {"p": "p2", "v": 5.24, "x": "492 total"}, {"p": "p3", "v": 4.16, "x": "477 total"}], "fmt": "rate", "note": ""}, "given": {"title": "❤️ Gave", "sub": "total given", "rows": [{"p": "p2", "v": 1182, "x": "2.7 per 100 of others' msgs"}, {"p": "p1", "v": 731, "x": "1.9 per 100 of others' msgs"}, {"p": "p3", "v": 715, "x": "1.7 per 100 of others' msgs"}, {"p": "me", "v": 350, "x": "0.78 per 100 of others' msgs"}, {"p": "p4", "v": 284, "x": "0.61 per 100 of others' msgs"}, {"p": "p5", "v": 84, "x": "0.17 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "p1", "n": 848}, "top": [{"p": "p2", "text": "[photo]", "n": 8, "t": 1780150910}, {"p": "p1", "text": "Everyone … meet Connor William Coady, weighing in at 8 pounds, 1 ounce, born at 11:38 AM in Boston 🤠", "n": 8, "t": 1793297815}, {"p": "p1", "text": "Home sweet home 🏡", "n": 6, "t": 1793475158}]}, {"key": "like", "label": "Liked", "icon": "👍", "total": 716, "received": {"title": "👍 Received", "sub": "per 100 messages sent", "rows": [{"p": "p5", "v": 2.8, "x": "115 total"}, {"p": "p4", "v": 1.97, "x": "126 total"}, {"p": "me", "v": 1.62, "x": "125 total"}, {"p": "p3", "v": 1.47, "x": "169 total"}, {"p": "p2", "v": 1.02, "x": "96 total"}, {"p": "p1", "v": 0.62, "x": "85 total"}], "fmt": "rate", "note": ""}, "given": {"title": "👍 Gave", "sub": "total given", "rows": [{"p": "p1", "v": 314, "x": "0.80 per 100 of others' msgs"}, {"p": "p2", "v": 265, "x": "0.61 per 100 of others' msgs"}, {"p": "me", "v": 94, "x": "0.21 per 100 of others' msgs"}, {"p": "p3", "v": 22, "x": "0.05 per 100 of others' msgs"}, {"p": "p4", "v": 11, "x": "0.02 per 100 of others' msgs"}, {"p": "p5", "v": 10, "x": "0.02 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "p3", "n": 169}, "top": [{"p": "me", "text": "Idk anything bout this guy but seems like a good pickup from title and team", "n": 3, "t": 1767974570}, {"p": "p3", "text": "$5 each?", "n": 3, "t": 1789218510}, {"p": "p1", "text": "1250 N Dearborn, right?", "n": 2, "t": 1777001829}]}, {"key": "dislike", "label": "Disliked", "icon": "👎", "total": 329, "received": {"title": "👎 Received", "sub": "per 100 messages sent", "rows": [{"p": "me", "v": 1.02, "x": "79 total"}, {"p": "p5", "v": 0.88, "x": "36 total"}, {"p": "p4", "v": 0.67, "x": "43 total"}, {"p": "p3", "v": 0.61, "x": "70 total"}, {"p": "p1", "v": 0.46, "x": "63 total"}, {"p": "p2", "v": 0.41, "x": "38 total"}], "fmt": "rate", "note": ""}, "given": {"title": "👎 Gave", "sub": "total given", "rows": [{"p": "p3", "v": 121, "x": "0.29 per 100 of others' msgs"}, {"p": "p2", "v": 106, "x": "0.24 per 100 of others' msgs"}, {"p": "me", "v": 48, "x": "0.11 per 100 of others' msgs"}, {"p": "p1", "v": 30, "x": "0.08 per 100 of others' msgs"}, {"p": "p4", "v": 13, "x": "0.03 per 100 of others' msgs"}, {"p": "p5", "v": 11, "x": "0.02 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "me", "n": 79}, "top": [{"p": "p3", "text": "I somehow find myself rooting for Miami", "n": 3, "t": 1768874160}, {"p": "me", "text": "Key lime pie is overrated", "n": 3, "t": 1783128201}, {"p": "p2", "text": "Sankey will be our salvation", "n": 3, "t": 1780939324}]}, {"key": "laugh", "label": "Laughed at", "icon": "😂", "total": 11471, "received": {"title": "😂 Received", "sub": "per 100 messages sent", "rows": [{"p": "me", "v": 36.88, "x": "2,851 total"}, {"p": "p4", "v": 23.46, "x": "1,498 total"}, {"p": "p1", "v": 22.32, "x": "3,063 total"}, {"p": "p2", "v": 18.01, "x": "1,690 total"}, {"p": "p5", "v": 16.41, "x": "674 total"}, {"p": "p3", "v": 14.77, "x": "1,695 total"}], "fmt": "rate", "note": ""}, "given": {"title": "😂 Gave", "sub": "total given", "rows": [{"p": "p2", "v": 3663, "x": "8.4 per 100 of others' msgs"}, {"p": "p3", "v": 2876, "x": "7.0 per 100 of others' msgs"}, {"p": "p4", "v": 1719, "x": "3.7 per 100 of others' msgs"}, {"p": "p1", "v": 1704, "x": "4.4 per 100 of others' msgs"}, {"p": "me", "v": 1265, "x": "2.8 per 100 of others' msgs"}, {"p": "p5", "v": 244, "x": "0.50 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "p1", "n": 3063}, "top": [{"p": "me", "text": "Before you answer remember you share a phone with your wife", "n": 5, "t": 1776959473}, {"p": "p2", "text": "Little bit too on beat but the moves are spot on", "n": 5, "t": 1780797535}, {"p": "me", "text": "[photo]", "n": 5, "t": 1772390792}]}, {"key": "emph", "label": "Emphasized", "icon": "‼️", "total": 10687, "received": {"title": "‼️ Received", "sub": "per 100 messages sent", "rows": [{"p": "p4", "v": 30.01, "x": "1,916 total"}, {"p": "me", "v": 24.43, "x": "1,889 total"}, {"p": "p3", "v": 21.08, "x": "2,420 total"}, {"p": "p1", "v": 16.84, "x": "2,311 total"}, {"p": "p2", "v": 16.17, "x": "1,517 total"}, {"p": "p5", "v": 15.44, "x": "634 total"}], "fmt": "rate", "note": ""}, "given": {"title": "‼️ Gave", "sub": "total given", "rows": [{"p": "p2", "v": 3668, "x": "8.4 per 100 of others' msgs"}, {"p": "p4", "v": 2521, "x": "5.4 per 100 of others' msgs"}, {"p": "p1", "v": 1801, "x": "4.6 per 100 of others' msgs"}, {"p": "p3", "v": 1519, "x": "3.7 per 100 of others' msgs"}, {"p": "me", "v": 804, "x": "1.8 per 100 of others' msgs"}, {"p": "p5", "v": 374, "x": "0.77 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "p3", "n": 2420}, "top": [{"p": "p2", "text": "Sounds like Max doesn’t like losing", "n": 5, "t": 1774804514}, {"p": "p4", "text": "Yeah anything less than 4-0 is disappointing", "n": 5, "t": 1790464383}, {"p": "p4", "text": "Wow that’s devastating. What a cute dog", "n": 5, "t": 1781108578}]}, {"key": "question", "label": "Questioned", "icon": "❓", "total": 106, "received": {"title": "❓ Received", "sub": "per 100 messages sent", "rows": [{"p": "p5", "v": 0.27, "x": "11 total"}, {"p": "p3", "v": 0.24, "x": "27 total"}, {"p": "me", "v": 0.19, "x": "15 total"}, {"p": "p1", "v": 0.18, "x": "25 total"}, {"p": "p2", "v": 0.18, "x": "17 total"}, {"p": "p4", "v": 0.17, "x": "11 total"}], "fmt": "rate", "note": ""}, "given": {"title": "❓ Gave", "sub": "total given", "rows": [{"p": "me", "v": 46, "x": "0.10 per 100 of others' msgs"}, {"p": "p3", "v": 25, "x": "0.06 per 100 of others' msgs"}, {"p": "p4", "v": 15, "x": "0.03 per 100 of others' msgs"}, {"p": "p1", "v": 9, "x": "0.02 per 100 of others' msgs"}, {"p": "p2", "v": 7, "x": "0.02 per 100 of others' msgs"}, {"p": "p5", "v": 4, "x": "0.01 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "p3", "n": 27}, "top": [{"p": "p1", "text": "I associate the Constitution with $100 steaks now", "n": 2, "t": 1772041831}, {"p": "p3", "text": "I’m 100% for the Bahamas", "n": 2, "t": 1781293431}, {"p": "p2", "text": "This supports the “we are the same” argument, fyi….", "n": 2, "t": 1788306464}]}, {"key": "custom", "label": "Custom emoji", "icon": "😀", "total": 597, "received": {"title": "😀 Received", "sub": "per 100 messages sent", "rows": [{"p": "me", "v": 1.64, "x": "127 total"}, {"p": "p5", "v": 1.29, "x": "53 total"}, {"p": "p4", "v": 1.07, "x": "68 total"}, {"p": "p2", "v": 1.02, "x": "96 total"}, {"p": "p1", "v": 1.01, "x": "138 total"}, {"p": "p3", "v": 1.0, "x": "115 total"}], "fmt": "rate", "note": ""}, "given": {"title": "😀 Gave", "sub": "total given", "rows": [{"p": "p2", "v": 173, "x": "0.40 per 100 of others' msgs"}, {"p": "p1", "v": 153, "x": "0.39 per 100 of others' msgs"}, {"p": "p5", "v": 124, "x": "0.25 per 100 of others' msgs"}, {"p": "me", "v": 102, "x": "0.23 per 100 of others' msgs"}, {"p": "p4", "v": 34, "x": "0.07 per 100 of others' msgs"}, {"p": "p3", "v": 11, "x": "0.03 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "p1", "n": 138}, "top": [{"p": "me", "text": "https://open.spotify.com/track/1uvgJMboQtzRRWzc7PdkJp?si=ooveOOUOS8iAYLq8cvtLag&utm_source=copy-link", "n": 3, "t": 1783795279}, {"p": "p3", "text": "And they are already hammered and singing this damn song", "n": 3, "t": 1781723745}, {"p": "me", "text": "Good morning, it’s 8:16 am and OU still sucks!", "n": 3, "t": 1791558970}]}, {"key": "sticker", "label": "Sticker", "icon": "🏷️", "total": 16, "received": {"title": "🏷️ Received", "sub": "per 100 messages sent", "rows": [{"p": "p1", "v": 0.05, "x": "7 total"}, {"p": "p5", "v": 0.05, "x": "2 total"}, {"p": "p2", "v": 0.03, "x": "3 total"}, {"p": "p4", "v": 0.03, "x": "2 total"}, {"p": "p3", "v": 0.02, "x": "2 total"}, {"p": "me", "v": 0.0, "x": "0 total"}], "fmt": "rate", "note": ""}, "given": {"title": "🏷️ Gave", "sub": "total given", "rows": [{"p": "me", "v": 14, "x": "0.03 per 100 of others' msgs"}, {"p": "p1", "v": 1, "x": "0.00 per 100 of others' msgs"}, {"p": "p5", "v": 1, "x": "0.00 per 100 of others' msgs"}], "fmt": "int", "note": ""}, "received_total_leader": {"p": "p1", "n": 7}, "top": [{"p": "p4", "text": "Just a rumor tho", "n": 2, "t": 1781372310}]}], "most_reacted": [{"p": "p2", "text": "[photo]", "n": 8, "t": 1780150910}, {"p": "p1", "text": "Everyone … meet Connor William Coady, weighing in at 8 pounds, 1 ounce, born at 11:38 AM in Boston 🤠", "n": 8, "t": 1793297815}, {"p": "p1", "text": "He’s gotten up for gameday, but his look suggests he’s as worried about Michigan as Quentin is …", "n": 8, "t": 1793451401}, {"p": "p1", "text": "I don’t think it’s a coincidence that Bam Adebayo scored 83 on the two year anniversary of the boys being at the Heat game", "n": 7, "t": 1773339099}, {"p": "p1", "text": "He has a built-in like Beau flexibility for when one is good and the other is bad", "n": 7, "t": 1794155314}, {"p": "p4", "text": "Thought this would look pretty good up in the movie room. Looks like it may take a while to ship hopefully it’s soon but it’s en route", "n": 6, "t": 1769394160}, {"p": "p3", "text": "I have two takeaways. (1) SVP is awesome and (2) anyone in the chat could do his job he just has hot takes and likes sports.", "n": 6, "t": 1775698110}, {"p": "p1", "text": "Home sweet home 🏡", "n": 6, "t": 1793475158}], "fans": [{"g": "p2", "r": "p1", "n": 2599, "lift": 0.91, "share": 28.67}, {"g": "p2", "r": "p3", "n": 2197, "lift": 0.92, "share": 24.24}, {"g": "p2", "r": "me", "n": 2098, "lift": 1.3, "share": 23.15}, {"g": "p3", "r": "p1", "n": 1668, "lift": 0.95, "share": 31.54}, {"g": "p2", "r": "p4", "n": 1585, "lift": 1.19, "share": 17.49}, {"g": "p4", "r": "p1", "n": 1416, "lift": 1.04, "share": 30.8}, {"g": "p3", "r": "me", "n": 1308, "lift": 1.32, "share": 24.73}, {"g": "p1", "r": "me", "n": 1298, "lift": 1.38, "share": 27.37}], "fans_lift": [{"g": "p5", "r": "me", "n": 216, "lift": 1.6, "share": 25.35}, {"g": "p5", "r": "p4", "n": 157, "lift": 1.41, "share": 18.43}, {"g": "p1", "r": "me", "n": 1298, "lift": 1.38, "share": 27.37}, {"g": "p3", "r": "me", "n": 1308, "lift": 1.32, "share": 24.73}, {"g": "p2", "r": "me", "n": 2098, "lift": 1.3, "share": 23.15}], "emoji_board": [{"e": "😂", "n": 105, "top": "p1"}, {"e": "😉", "n": 36, "top": "p2"}, {"e": "🇺🇸", "n": 35, "top": "p2"}, {"e": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "n": 33, "top": "p5"}, {"e": "🏌️‍♂️", "n": 29, "top": "p2"}, {"e": "😮", "n": 23, "top": "p2"}, {"e": "😭", "n": 20, "top": "me"}, {"e": "👀", "n": 19, "top": "p5"}, {"e": "😒", "n": 17, "top": "me"}, {"e": "🦅", "n": 13, "top": "p1"}, {"e": "😬", "n": 13, "top": "p2"}, {"e": "🤮", "n": 12, "top": "me"}], "emoji_fav": {"me": ["😭", 19], "p1": ["😂", 57], "p2": ["🇺🇸", 24], "p3": ["😂", 4], "p4": ["😂", 27], "p5": ["🏴󠁧󠁢󠁥󠁮󠁧󠁿", 24]}, "box": [{"p": "p1", "msgs": 13725, "gave": 4743, "rec": 6540, "rec_rate": 47.65, "love": 848, "like": 85, "dislike": 63, "laugh": 3063, "emph": 2311, "question": 25}, {"p": "p3", "msgs": 11479, "gave": 5289, "rec": 4975, "rec_rate": 43.34, "love": 477, "like": 169, "dislike": 70, "laugh": 1695, "emph": 2420, "question": 27}, {"p": "p2", "msgs": 9382, "gave": 9064, "rec": 3949, "rec_rate": 42.09, "love": 492, "like": 96, "dislike": 38, "laugh": 1690, "emph": 1517, "question": 17}, {"p": "me", "msgs": 7731, "gave": 2723, "rec": 5869, "rec_rate": 75.92, "love": 783, "like": 125, "dislike": 79, "laugh": 2851, "emph": 1889, "question": 15}, {"p": "p4", "msgs": 6384, "gave": 4597, "rec": 4129, "rec_rate": 64.68, "love": 465, "like": 126, "dislike": 43, "laugh": 1498, "emph": 1916, "question": 11}, {"p": "p5", "msgs": 4107, "gave": 852, "rec": 1806, "rec_rate": 43.97, "love": 281, "like": 115, "dislike": 36, "laugh": 674, "emph": 634, "question": 11}], "top_words": [["game", 1333], ["love", 986], ["play", 900], ["team", 879], ["win", 633], ["bad", 630], ["big", 592], ["mean", 535], ["football", 484], ["miss", 482], ["teams", 453], ["qb", 433], ["ball", 398], ["coach", 384], ["jets", 382], ["point", 379], ["ole", 375], ["feel", 370], ["texas", 362], ["games", 359], ["michigan", 339], ["shit", 337], ["fun", 327], ["call", 326], ["playing", 325]], "top_phrases": [["ole miss", 360], ["super bowl", 133], ["group chat", 123], ["notre dame", 110], ["college football", 106], ["drake maye", 88], ["big ten", 77], ["world cup", 64], ["boot barn", 58], ["field goal", 47], ["thank god", 46], ["head coach", 43], ["high school", 43], ["ohio state", 42], ["lane kiffin", 41], ["holy shit", 40], ["santa barbara", 40], ["texas tech", 39], ["coming home", 39], ["makes sense", 36]], "signature": {"me": [["cuz", 79], ["fuckin", 42], ["bro", 41], ["dolphins", 40], ["smh", 21], ["ou", 26], ["bucks", 17], ["maddy", 18]], "p1": [["tho", 132], ["walpole", 64], ["tristan", 120], ["maye", 79], ["alabama", 49], ["ain't", 52], ["beat", 117], ["crap", 44]], "p2": [["bc", 160], ["somebody", 51], ["everybody", 48], ["assume", 31], ["sarah", 26], ["anybody", 25], ["sounds", 63], ["nobody", 23]], "p3": [["mean", 245], ["cause", 136], ["honestly", 91], ["packers", 67], ["kinda", 123], ["fair", 95], ["might", 109], ["dope", 41]], "p4": [["tho", 120], ["insane", 69], ["wr", 34], ["absolutely", 53], ["kinda", 84], ["gosh", 24], ["amazing", 46], ["worst", 42]], "p5": [["st", 33], ["season", 69], ["plucky", 23], ["min", 23], ["thr", 21], ["colts", 25], ["ducks", 18], ["bang", 14]]}, "vulgar": {"title": "Most vulgar", "sub": "swears per 100 messages", "rows": [{"p": "me", "v": 4.33, "x": "335 swears · fav: “fuck”"}, {"p": "p4", "v": 4.04, "x": "258 swears · fav: “fuck”"}, {"p": "p3", "v": 3.73, "x": "428 swears · fav: “fuck”"}, {"p": "p1", "v": 3.56, "x": "488 swears · fav: “fuck”"}, {"p": "p5", "v": 3.31, "x": "136 swears · fav: “fuck”"}, {"p": "p2", "v": 2.45, "x": "230 swears · fav: “fuck”"}], "fmt": "rate", "note": ""}, "swear_jar": [["fuck", 616], ["shit", 385], ["damn", 234], ["ass", 160], ["hell", 126], ["wtf", 93], ["crap", 60], ["piss", 44], ["bitch", 31], ["bullshit", 28], ["dick", 20], ["goddamn", 20]], "swear_jar_total": 1875, "polite": {"title": "Most polite", "sub": "please / thanks / sorry / congrats per 100 messages", "rows": [{"p": "p5", "v": 1.22, "x": "sorry 19 · congrats 12 · thanks 11 · please 8"}, {"p": "p4", "v": 0.97, "x": "sorry 21 · please 16 · congrats 14 · thanks 11"}, {"p": "me", "v": 0.93, "x": "sorry 25 · please 23 · thanks 17 · congrats 7"}, {"p": "p1", "v": 0.79, "x": "sorry 52 · thanks 26 · please 23 · congrats 8"}, {"p": "p3", "v": 0.39, "x": "sorry 26 · please 9 · thanks 7 · congrats 3"}, {"p": "p2", "v": 0.29, "x": "thanks 12 · please 6 · sorry 6 · congrats 3"}], "fmt": "rate", "note": ""}, "teams_top": [["Ole Miss", 376], ["Michigan", 341], ["Texas", 336], ["Oregon", 299], ["Alabama", 291], ["Patriots", 258], ["Miami (FL)", 193], ["LSU", 157], ["Indiana", 157], ["Jets", 150], ["Dolphins", 127], ["Packers", 124], ["Georgia", 119], ["Knicks", 114], ["Notre Dame", 112]], "teams_pp": {"me": [["Texas", 66], ["Dolphins", 55], ["Patriots", 44], ["Ole Miss", 42], ["Oregon", 33]], "p1": [["Michigan", 120], ["Alabama", 113], ["Patriots", 95], ["Oregon", 91], ["Texas", 77]], "p2": [["Ole Miss", 104], ["LSU", 56], ["Michigan", 46], ["Oregon", 44], ["Texas", 43]], "p3": [["Texas", 92], ["Ole Miss", 82], ["Alabama", 74], ["Packers", 67], ["Michigan", 58]], "p4": [["Michigan", 73], ["Ole Miss", 52], ["Patriots", 33], ["Miami (FL)", 32], ["Indiana", 27]], "p5": [["Oregon", 64], ["Texas", 31], ["Colts", 25], ["Patriots", 23], ["Miami (FL)", 22]]}, "media": [{"p": "p1", "photos": 396, "videos": 17, "gifs": 67, "voice": 2, "links": 79, "x": 0, "tiktok": 0, "youtube": 2, "insta": 0}, {"p": "me", "photos": 188, "videos": 11, "gifs": 33, "voice": 0, "links": 156, "x": 112, "tiktok": 0, "youtube": 9, "insta": 0}, {"p": "p2", "photos": 122, "videos": 5, "gifs": 15, "voice": 0, "links": 130, "x": 30, "tiktok": 0, "youtube": 13, "insta": 14}, {"p": "p5", "photos": 149, "videos": 11, "gifs": 16, "voice": 0, "links": 74, "x": 10, "tiktok": 0, "youtube": 1, "insta": 53}, {"p": "p3", "photos": 71, "videos": 3, "gifs": 8, "voice": 0, "links": 69, "x": 7, "tiktok": 1, "youtube": 1, "insta": 2}, {"p": "p4", "photos": 59, "videos": 1, "gifs": 3, "voice": 0, "links": 51, "x": 8, "tiktok": 0, "youtube": 6, "insta": 9}], "media_boards": [{"title": "📸 Photographer", "sub": "photos sent", "rows": [{"p": "p1", "v": 396}, {"p": "me", "v": 188}, {"p": "p5", "v": 149}, {"p": "p2", "v": 122}, {"p": "p3", "v": 71}, {"p": "p4", "v": 59}], "fmt": "int", "note": ""}, {"title": "🎞️ GIF dealer", "sub": "GIFs sent", "rows": [{"p": "p1", "v": 67}, {"p": "me", "v": 33}, {"p": "p5", "v": 16}, {"p": "p2", "v": 15}, {"p": "p3", "v": 8}, {"p": "p4", "v": 3}], "fmt": "int", "note": ""}, {"title": "🔗 Link dropper", "sub": "links shared", "rows": [{"p": "me", "v": 156, "x": "X 112 · TikTok 0 · YouTube 9"}, {"p": "p2", "v": 130, "x": "X 30 · TikTok 0 · YouTube 13"}, {"p": "p1", "v": 79, "x": "X 0 · TikTok 0 · YouTube 2"}, {"p": "p5", "v": 74, "x": "X 10 · TikTok 0 · YouTube 1"}, {"p": "p3", "v": 69, "x": "X 7 · TikTok 1 · YouTube 1"}, {"p": "p4", "v": 51, "x": "X 8 · TikTok 0 · YouTube 6"}], "fmt": "int", "note": ""}], "awards": [{"title": "✈️ Constantly out of town", "sub": "per 1,000 messages · travel words (flight, airport, hotel, trip…) + I/we/my", "rows": [{"p": "p5", "v": 2.43, "x": "10 msgs"}, {"p": "p4", "v": 1.41, "x": "9 msgs"}, {"p": "p3", "v": 1.31, "x": "15 msgs"}, {"p": "me", "v": 0.78, "x": "6 msgs"}, {"p": "p1", "v": 0.29, "x": "4 msgs"}, {"p": "p2", "v": 0.21, "x": "2 msgs"}], "fmt": "rate", "note": "", "quote": {"p": "p5", "text": "I’m very thankful my plane has starlink We had a 1.5 hour group delay out of Seattle But I’m able to watch red zone. So it’s all good", "t": 1789936732}, "key": "travel"}, {"title": "🍻 Always trying to go out", "sub": "per 1,000 messages · an invite (who's down, let's grab…) + a venue or activity", "rows": [{"p": "p4", "v": 0.63, "x": "4 msgs"}, {"p": "me", "v": 0.13, "x": "1 msgs"}, {"p": "p2", "v": 0.11, "x": "1 msgs"}, {"p": "p3", "v": 0.09, "x": "1 msgs"}], "fmt": "rate", "note": "", "quote": {"p": "p4", "text": "I really want to go to a game there. I’ve always wanted to see that stadium it seems really cool. Has anyone been?", "t": 1790436256}, "key": "goout"}, {"title": "📺 Who's watching the game", "sub": "per 1,000 messages · “anyone watching…”, “watching the game”, “I'm watching” + a team or sport", "rows": [{"p": "p4", "v": 1.41, "x": "9 msgs"}, {"p": "p3", "v": 0.96, "x": "11 msgs"}, {"p": "p5", "v": 0.73, "x": "3 msgs"}, {"p": "me", "v": 0.65, "x": "5 msgs"}, {"p": "p1", "v": 0.51, "x": "7 msgs"}, {"p": "p2", "v": 0.11, "x": "1 msgs"}], "fmt": "rate", "note": "", "quote": {"p": "p4", "text": "Is anyone watching Michigan? Worst roughing I’ve ever seen", "t": 1792861073}, "key": "watch"}], "supers": [{"title": "😂 LOL machine", "sub": "per 100 messages", "rows": [{"p": "me", "v": 5.3, "x": "410 lols/hahas/😂"}, {"p": "p2", "v": 3.99, "x": "374 lols/hahas/😂"}, {"p": "p3", "v": 3.14, "x": "360 lols/hahas/😂"}, {"p": "p1", "v": 3.0, "x": "412 lols/hahas/😂"}, {"p": "p4", "v": 0.8, "x": "51 lols/hahas/😂"}, {"p": "p5", "v": 0.61, "x": "25 lols/hahas/😂"}], "fmt": "rate", "note": ""}, {"title": "🫠 Emoji overlord", "sub": "per 100 messages", "rows": [{"p": "p1", "v": 2.13, "x": "292 emoji"}, {"p": "me", "v": 1.64, "x": "127 emoji"}, {"p": "p2", "v": 1.13, "x": "106 emoji"}, {"p": "p5", "v": 0.46, "x": "19 emoji"}, {"p": "p4", "v": 0.3, "x": "19 emoji"}, {"p": "p3", "v": 0.22, "x": "25 emoji"}], "fmt": "rate", "note": ""}, {"title": "🦉 Night owl", "sub": "% of messages sent midnight–5am", "rows": [{"p": "p1", "v": 2.35, "x": "323 msgs midnight–5am"}, {"p": "p3", "v": 1.51, "x": "173 msgs midnight–5am"}, {"p": "p2", "v": 0.86, "x": "81 msgs midnight–5am"}, {"p": "p5", "v": 0.66, "x": "27 msgs midnight–5am"}, {"p": "me", "v": 0.63, "x": "49 msgs midnight–5am"}, {"p": "p4", "v": 0.53, "x": "34 msgs midnight–5am"}], "fmt": "pct", "note": ""}, {"title": "🐓 Early bird", "sub": "% of messages sent 5–8am", "rows": [{"p": "p1", "v": 9.52, "x": "1,306 msgs 5–8am"}, {"p": "p3", "v": 9.38, "x": "1,077 msgs 5–8am"}, {"p": "p2", "v": 6.33, "x": "594 msgs 5–8am"}, {"p": "p4", "v": 5.81, "x": "371 msgs 5–8am"}, {"p": "me", "v": 3.25, "x": "251 msgs 5–8am"}, {"p": "p5", "v": 1.22, "x": "50 msgs 5–8am"}], "fmt": "pct", "note": ""}, {"title": "📢 ALL-CAPS yeller", "sub": "per 100 messages", "rows": [{"p": "p1", "v": 2.31, "x": "317 shouted msgs"}, {"p": "p3", "v": 0.89, "x": "102 shouted msgs"}, {"p": "p2", "v": 0.77, "x": "72 shouted msgs"}, {"p": "p5", "v": 0.73, "x": "30 shouted msgs"}, {"p": "me", "v": 0.44, "x": "34 shouted msgs"}, {"p": "p4", "v": 0.19, "x": "12 shouted msgs"}], "fmt": "rate", "note": ""}, {"title": "❓ Question master", "sub": "% of messages with a ?", "rows": [{"p": "p1", "v": 12.42, "x": "1,705 questions"}, {"p": "p5", "v": 10.71, "x": "440 questions"}, {"p": "p4", "v": 9.54, "x": "609 questions"}, {"p": "p2", "v": 8.42, "x": "790 questions"}, {"p": "p3", "v": 7.18, "x": "824 questions"}, {"p": "me", "v": 5.91, "x": "457 questions"}], "fmt": "pct", "note": ""}, {"title": "📜 Novelist", "sub": "average words per text", "rows": [{"p": "p5", "v": 11.71, "x": "46,921 words"}, {"p": "p4", "v": 9.79, "x": "62,350 words"}, {"p": "p2", "v": 8.33, "x": "77,474 words"}, {"p": "me", "v": 7.57, "x": "57,517 words"}, {"p": "p3", "v": 7.41, "x": "84,873 words"}, {"p": "p1", "v": 6.74, "x": "91,452 words"}], "fmt": "dec", "note": ""}, {"title": "✂️ Man of few words", "sub": "% of texts that are one word", "rows": [{"p": "me", "v": 6.68, "x": "507 one-word texts"}, {"p": "p1", "v": 5.98, "x": "811 one-word texts"}, {"p": "p2", "v": 5.7, "x": "530 one-word texts"}, {"p": "p3", "v": 5.29, "x": "606 one-word texts"}, {"p": "p5", "v": 4.97, "x": "199 one-word texts"}, {"p": "p4", "v": 2.26, "x": "144 one-word texts"}], "fmt": "pct", "note": ""}, {"title": "🙌 Hype man", "sub": "per 100 messages", "rows": [{"p": "me", "v": 0.65, "x": "50 fellas/boys/bro"}, {"p": "p3", "v": 0.58, "x": "67 fellas/boys/bro"}, {"p": "p1", "v": 0.32, "x": "44 fellas/boys/bro"}, {"p": "p2", "v": 0.17, "x": "16 fellas/boys/bro"}, {"p": "p4", "v": 0.16, "x": "10 fellas/boys/bro"}, {"p": "p5", "v": 0.12, "x": "5 fellas/boys/bro"}], "fmt": "rate", "note": ""}, {"title": "🗣️ Most talked about", "sub": "messages from others that name them", "rows": [{"p": "p2", "v": 813}, {"p": "p3", "v": 758}, {"p": "p1", "v": 745}, {"p": "me", "v": 469}, {"p": "p5", "v": 279}, {"p": "p4", "v": 254}], "fmt": "int", "note": ""}], "longest_text": {"p": "me", "text": "WORLD CUP: FORMER COLONIES vs FORMER COLONIZERS (men's tournament) SUMMARY: In aggregate, colonizers lead about 15 wins to 4 (with 8 draws) across 27 completed meetings. But it's almost entirely an Iberian story — Spain and Portugal dominate; England and France are near even, and that's where nearly all the famous colony wins live. SPAIN vs former colonies — 7W, 2D, 1L (most lopsided) - Chile (3): Spain won 1950 (2-0) & 2010 (2-1); Chile won 2014 (0-2) - Paraguay (2): Spain won both — 2002 (3-1), 2010 QF (1-0) - Honduras (2): 1982 drew 1-1; Spain won 2010 (2-0) - Mexico (1): Spain won 1-0 (19…", "len": 415, "t": 1782252723}, "partial": true}}, "champions": [], "people": {"me": "Jackson", "p1": "Tyler", "p2": "Beau", "p3": "Harry", "p4": "Quentin", "p5": "Tristan"}, "title": "The Group Chat", "meta": {"self_reacts_excluded": 56, "dropped_unknown_sender": 0, "reactions": 63170}}</script>
+<script>
+const D = JSON.parse(document.getElementById('data').textContent);
+const PEOPLE = D.people, ORDER = Object.keys(D.people);
+const color = p => `var(--p${ORDER.indexOf(p)})`;
+const name = p => PEOPLE[p] || p;
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtN = n => Number(n).toLocaleString('en-US');
+const fmtK = n => n >= 10000 ? (n / 1000).toFixed(1) + 'k' : fmtN(n);
+const fmt = (v, f) => f === 'rate' ? Number(v).toFixed(v >= 10 ? 1 : 2) : f === 'pct' ? Number(v).toFixed(1) + '%' : f === 'dec' ? Number(v).toFixed(1) : fmtN(v);
+const date = t => new Date(t * 1000).toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'});
+const nameTag = p => `<span style="color:${color(p)}">${esc(name(p))}</span>`;
+
+function board(b, opts = {}) {
+  if (!b || !b.rows.length) return '<div class="sub">No data</div>';
+  const max = Math.max(...b.rows.map(r => r.v)) || 1;
+  const rows = b.rows.slice(0, opts.limit || 8).map((r, i) => `
+    <div class="row ${i === 0 && r.v > 0 ? 'lead' : ''}">
+      <div class="n" style="color:${color(r.p)}">${esc(name(r.p))}</div>
+      <div class="bar"><i style="width:${Math.max(2, 100 * r.v / max)}%;background:${color(r.p)}"></i></div>
+      <div class="v num">${fmt(r.v, b.fmt)}</div>
+      ${r.x ? `<div class="x">${esc(r.x)}</div>` : ''}
+    </div>`).join('');
+  return (opts.nosub ? '' : `<div class="sub">${esc(opts.label || b.sub)}</div>`) + rows;
+}
+const card = (title, body, small = '') => `<section class="card"><div class="h"><b class="cond">${title}</b><small>${small}</small></div><div class="b">${body}</div></section>`;
+const sec = (t, note) => `<div class="sec"><h2 class="cond">${t}</h2></div>${note ? `<p class="secnote">${note}</p>` : ''}`;
+const msg = (m, icon) => `<div class="msg" style="border-color:${color(m.p)}"><div class="t">${esc(m.text)}</div>
+  <div class="m"><span><b style="color:${color(m.p)}">${esc(name(m.p))}</b> · ${date(m.t)}</span>${m.n ? `<span class="num"><b>${m.n}</b> ${icon || '⚡'}</span>` : ''}</div></div>`;
+function simpleBars(items, fmtv = fmtN) {
+  if (!items.length) return '<div class="sub">None</div>';
+  const max = Math.max(...items.map(i => i[1]));
+  return items.map(([k, v], i) => `<div class="row ${i === 0 ? 'lead' : ''}"><div class="n">${esc(k)}</div>
+    <div class="bar"><i style="width:${Math.max(2, 100 * v / max)}%;background:var(--accent)"></i></div><div class="v num">${fmtv(v)}</div></div>`).join('');
+}
+
+function champions() {
+  const years = D.periods.filter(p => p !== 'all');
+  const rows = D.champions.map(c => `<div class="champ"><div class="ct cond">${esc(c.title)}</div>
+    <div class="cy" style="--cols:${years.length}">${years.map(y => {
+      const p = c.years[y];
+      return `<div style="--c:${p ? color(p) : 'transparent'}"><small>’${y.slice(2)}${D.stats[y].partial ? '*' : ''}</small><span style="color:${p ? color(p) : 'inherit'}">${p ? esc(name(p)) : '—'}</span></div>`;
+    }).join('')}</div></div>`).join('');
+  return card('Champions by year', rows, '* partial year');
+}
+
+function render(key) {
+  const P = D.stats[key];
+  const T = P.totals;
+  let h = '';
+  h += `<header class="hero"><div class="kick">${esc(D.title)} · Wrapped</div>
+    <h1 class="cond">${key === 'all' ? 'All-<span>Time</span>' : `<span>${key}</span> Season`}</h1>
+    <div class="range">${date(P.first)} – ${date(P.last)} · ${T.people} players</div>
+    ${P.partial ? `<div class="partial">⚠ Partial year: data runs ${date(P.first)} – ${date(P.last)}</div>` : ''}
+    ${key === 'all' ? `<div class="partial" style="background:#0b2a3b;color:#a5d8ff;border-color:#174a66">Years with partial data (${D.periods.filter(y => y !== 'all' && D.stats[y].partial).join(', ')}) are partial.</div>` : ''}
+    <div class="tiles">
+      <div class="tile"><div class="v num">${fmtN(T.msgs)}</div><div class="l">Messages</div></div>
+      <div class="tile"><div class="v num">${fmtN(T.reactions)}</div><div class="l">Reactions</div></div>
+      <div class="tile"><div class="v num">${fmtN(T.words)}</div><div class="l">Words</div></div>
+      <div class="tile"><div class="v num">${fmtN(T.photos + T.videos)}</div><div class="l">Photos + videos</div></div>
+    </div></header>`;
+  if (key === 'all') h += champions();
+  h += card('📣 Volume', board(P.volume), 'messages sent');
+
+  h += sec('Reactions', `Final tapback per person per message (later reactions replace earlier ones; removals delete them). Self-reactions excluded. “Received” is a rate (per 100 messages sent) so the most active poster doesn’t win by default; players need ${fmtN(P.min_msgs)}+ messages to qualify.`);
+  for (const t of P.react_types) {
+    if (t.total < 30) continue;
+    const lead = t.received_total_leader;
+    let body = `<div class="grid2"><div>${board(t.received, {label: 'Received · per 100 msgs sent'})}
+      <div class="x" style="font-size:11.5px;color:var(--muted);margin-top:6px">Most in total: <b style="color:${color(lead.p)}">${esc(name(lead.p))}</b> (${fmtN(lead.n)})</div></div>
+      <div>${board(t.given, {label: 'Gave · total'})}</div></div>`;
+    if (t.top.length) body += `<div class="sub" style="margin-top:12px">Most ${esc(t.label.toLowerCase())} messages</div>` + t.top.map(m => msg(m, t.icon)).join('');
+    h += card(`${t.icon} ${esc(t.label)}`, body, `${fmtN(t.total)} total`);
+  }
+  if (P.most_reacted.length) h += card('🔥 Most reacted messages', P.most_reacted.slice(0, 6).map(m => msg(m, 'reactions')).join(''), 'all reaction types');
+  const fans = P.fans.slice(0, 6).map(f => `<div class="fan"><div><div class="who">${nameTag(f.g)}<em>→</em>${nameTag(f.r)}</div>
+    <small>${f.share}% of ${esc(name(f.g))}’s reactions · ${f.lift}× expected</small></div><div class="big num">${fmtN(f.n)}</div></div>`).join('');
+  const lift = P.fans_lift.map(f => `<div class="fan"><div><div class="who">${nameTag(f.g)}<em>→</em>${nameTag(f.r)}</div><small>${fmtN(f.n)} reactions</small></div><div class="big num">${f.lift}×</div></div>`).join('');
+  h += card('🤝 Biggest fans', `<div class="sub">Most reactions, giver → receiver</div>${fans}${lift ? `<div class="sub" style="margin-top:14px">Most lopsided (vs. how much the receiver posts)</div>${lift}` : ''}`);
+  if (P.emoji_board.length) {
+    const max = P.emoji_board[0].n;
+    h += card('😀 Custom emoji leaderboard', P.emoji_board.slice(0, 10).map((e, i) => `<div class="row ${i === 0 ? 'lead' : ''}"><div class="n emoji">${esc(e.e)}</div>
+      <div class="bar"><i style="width:${100 * e.n / max}%;background:var(--accent)"></i></div><div class="v num">${e.n}</div><div class="x">top user: ${esc(name(e.top))}</div></div>`).join(''), 'custom emoji tapbacks');
+  }
+  h += card('📊 Box score', `<div class="tw"><table><thead><tr><th>Player</th><th>Msgs</th><th>Gave</th><th>Rec</th><th>Rec/100</th><th>😂</th><th>‼️</th><th>❤️</th></tr></thead><tbody>${
+    P.box.map(r => `<tr><td><span class="dot" style="background:${color(r.p)}"></span><b>${esc(name(r.p))}</b></td><td class="num">${fmtK(r.msgs)}</td><td class="num">${fmtK(r.gave)}</td><td class="num">${fmtK(r.rec)}</td><td class="num">${r.rec_rate.toFixed(1)}</td><td class="num">${fmtK(r.laugh)}</td><td class="num">${fmtK(r.emph)}</td><td class="num">${fmtK(r.love)}</td></tr>`).join('')}</tbody></table></div>`, 'reactions');
+
+  h += sec('Words');
+  h += card('🔤 Top words', `<div class="chips">${P.top_words.slice(0, 24).map(([w, n]) => `<span class="chip">${esc(w)}<span>${fmtN(n)}</span></span>`).join('')}</div>`, 'stopwords removed');
+  h += card('💬 Top phrases', simpleBars(P.top_phrases.slice(0, 12)), '2–3 word phrases');
+  h += card('✍️ Signature words', ORDER.filter(p => P.signature[p] && P.signature[p].length).map(p => `<div class="sig"><div class="n" style="font-weight:800;color:${color(p)}">${esc(name(p))}</div>
+    <div class="chips">${P.signature[p].slice(0, 6).map(([w, n]) => `<span class="chip">${esc(w)}<span>${fmtN(n)}</span></span>`).join('')}</div></div>`).join('') || '<div class="sub">Not enough text</div>', 'words they use way more than everyone else');
+
+  h += sec('Mouths');
+  h += card('🤬 Most vulgar', board(P.vulgar), `${fmtN(P.swear_jar_total)} swears total`);
+  h += card('🫙 Swear jar', `<div class="sub">At $1 a word: $${fmtN(P.swear_jar_total)}</div>` + simpleBars(P.swear_jar.slice(0, 10)), 'by word');
+  h += card('🙏 Most polite', board(P.polite));
+
+  h += sec('Sports', 'Mention counts only, matched with word boundaries. Says nothing about fan vs. hater.');
+  h += card('🏈 Most-mentioned teams', simpleBars(P.teams_top.slice(0, 12)), 'whole chat');
+  h += card('🎽 Everybody’s teams', ORDER.filter(p => P.teams_pp[p] && P.teams_pp[p].length).map(p => `<div class="sig"><div class="n" style="font-weight:800;color:${color(p)}">${esc(name(p))}</div>
+    <div class="chips">${P.teams_pp[p].slice(0, 4).map(([w, n]) => `<span class="chip">${esc(w)}<span>${fmtN(n)}</span></span>`).join('')}</div></div>`).join(''), 'top mentions per player');
+
+  h += sec('Media');
+  h += P.media_boards.map(b => card(esc(b.title), board(b), esc(b.sub))).join('');
+  h += card('🎬 Media box score', `<div class="tw"><table><thead><tr><th>Player</th><th>📸</th><th>🎥</th><th>GIF</th><th>🔗</th><th>𝕏</th><th>TikTok</th><th>YT</th></tr></thead><tbody>${
+    P.media.map(r => `<tr><td><span class="dot" style="background:${color(r.p)}"></span><b>${esc(name(r.p))}</b></td><td class="num">${fmtN(r.photos)}</td><td class="num">${fmtN(r.videos)}</td><td class="num">${fmtN(r.gifs)}</td><td class="num">${fmtN(r.links)}</td><td class="num">${fmtN(r.x)}</td><td class="num">${fmtN(r.tiktok)}</td><td class="num">${fmtN(r.youtube)}</td></tr>`).join('')}</tbody></table></div>
+    <div class="x" style="font-size:11.5px;color:var(--muted);margin-top:8px">Voice memos: ${fmtN(T.voice)}. Link previews are not counted as attachments.</div>`);
+
+  h += sec('Lifestyle awards', '<span class="rough">ROUGH</span> Keyword-based guesses. Treat as banter, not science.');
+  for (const a of P.awards) {
+    h += card(esc(a.title), board(a) + (a.quote ? `<div class="sub" style="margin-top:12px">Exhibit A</div>${msg(a.quote)}` : ''), 'per 1,000 msgs');
+  }
+
+  h += sec('Superlatives');
+  h += P.supers.map(b => card(esc(b.title), board(b), esc(b.sub))).join('');
+  if (P.longest_text) h += card('📏 Longest text', msg(P.longest_text) + `<div class="sub">${fmtN(P.longest_text.len)} words</div>`);
+
+  h += `<p class="foot">Built locally from the Messages database. Reactions are tapbacks (♥ 👍 👎 😂 ‼️ ❓, custom emoji, stickers; types with under 30 in a period are hidden), counted by the year of the message they react to. Night owl = midnight–5am local time; early bird = 5–8am. Rates only rank players with ${fmtN(P.min_msgs)}+ messages in this period. Slurs are filtered from every list and quote.</p>`;
+  return h;
+}
+
+function route() {
+  let hsh = location.hash.replace('#', '') || (D.periods.includes('all') ? 'all' : 'y' + D.periods[0]);
+  const exp = hsh.startsWith('export-');
+  if (exp) hsh = hsh.slice(7);
+  let key = hsh === 'all' ? 'all' : hsh.replace(/^y/, '');
+  if (!D.stats[key]) key = D.periods.includes('all') ? 'all' : D.periods[0];
+  document.documentElement.classList.toggle('export', exp);
+  document.getElementById('tabs').innerHTML = D.periods.map(p => `<a href="#${p === 'all' ? 'all' : 'y' + p}" class="${p === key ? 'on' : ''}">${p === 'all' ? 'All-Time' : p}</a>`).join('');
+  document.getElementById('app').innerHTML = render(key);
+  document.title = `${D.title} Wrapped · ${key === 'all' ? 'All-Time' : key}`;
+  if (!exp) window.scrollTo(0, 0);
+  const on = document.querySelector('nav a.on'); if (on) on.scrollIntoView({inline: 'center', block: 'nearest'});
+  document.body.dataset.ready = key;
+}
+addEventListener('hashchange', route);
+route();
+</script>
+</body>
+</html>
